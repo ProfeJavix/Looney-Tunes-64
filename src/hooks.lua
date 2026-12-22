@@ -118,7 +118,8 @@ function hooks.update()
                 end
             end
 
-            if is_game_paused() and curDialogue.sample and curDialogue.sample.loaded then
+            if get_current_play_mode() == PLAY_MODE_PAUSED and
+            curDialogue.sample and curDialogue.sample.loaded then
                 audio_sample_destroy(curDialogue.sample)
             end
         end
