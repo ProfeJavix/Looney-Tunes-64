@@ -46,25 +46,31 @@ local smlua_model_util_get_id = smlua_model_util_get_id
 ---@field name string
 ---@field controls string[]
 
+---@class LTDTriggerCheck
+---@field hook LuaHookedEventType
+---@field checkFunc fun(...): boolean|nil, any, boolean|nil
+---@field maxCooldown? integer
+---@field resetOnLevelChange? boolean
+
+---@class LTDialogueData
+---@field ct integer
+---@field charName string
+---@field dialogues LTCharacterDialogue[]
+
+---@class LTCharacterDialogue
+---@field voice string
+---@field subtitle table
+---@field duration? integer
+---@field param? any
+---@field maxCooldown? integer
+
 local playerTable = gPlayerSyncTable
 
 for i = 0, MAX_PLAYERS - 1 do
     playerTable[i].blockCTActsTimer = 0
+    playerTable[i].prevLevel = 0
+    playerTable[i].inActSelector = false
 end
-
-PREVENT_ACT_FLAGS = (
-	ACT_FLAG_INVULNERABLE |
-	ACT_FLAG_THROWING |
-	ACT_FLAG_RIDING_SHELL |
-	ACT_FLAG_SWIMMING_OR_FLYING |
-	ACT_FLAG_BUTT_OR_STOMACH_SLIDE
-)
-
-PREVENT_ACT_GROUPS = {
-    [ACT_GROUP_CUTSCENE] = true,
-    [ACT_GROUP_SUBMERGED] = true,
-	[ACT_GROUP_AUTOMATIC] = true
-}
 
 ACT_BUGS_LOLA_HOVER = allocate_mario_action(ACT_GROUP_AIRBORNE | ACT_FLAG_AIR | ACT_FLAG_MOVING)
 ACT_BUGS_DIVE_POUND = allocate_mario_action(ACT_GROUP_AIRBORNE | ACT_FLAG_AIR | ACT_FLAG_ATTACKING)
@@ -139,6 +145,9 @@ ANIM_SAM_BASH_RUN = 'sam_bash_run'
 ANIM_WILE_CS_MENU = 'wile_cs_menu'
 ANIM_WILE_ROCKET_JUMP_START = 'wile_rocket_jump_start'
 ANIM_WILE_IN_AIR_REALIZATION = 'wile_in_air_realization'
+
+PACKET_PLAY_LTD = 'play_ltd'
+PACKET_RESET_PLAYED_LTDS = 'reset_played_ltds'
 
 define_custom_obj_fields({
     oOwner = "s32"

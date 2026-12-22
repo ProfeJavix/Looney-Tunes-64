@@ -193,9 +193,7 @@ function bhvs.bhv_tweety_loop(o)
     local target = nil
     local yOffset = 0
 
-    if m.action & PREVENT_ACT_FLAGS == 0 and
-    not PREVENT_ACT_GROUPS[m.action & ACT_GROUP_MASK] and
-    not _G.charSelect.gCSPlayers[m.playerIndex].inMenu then
+    if not isActPrevented(m.action) and not _G.charSelect.gCSPlayers[m.playerIndex].inMenu then
         target = getAutoTarget(m, { x = o.oPosX, y = o.oPosY, z = o.oPosZ }, 0x10000, 1000)
     else
         yOffset = 170
@@ -228,8 +226,7 @@ function bhvs.bhv_tweety_loop(o)
                 targetPos.y = targetPos.y + coss(0x400 * o.oFlyGuyOscTimer) * 10
 
                 if canAttack and m.controller.buttonPressed & X_BUTTON ~= 0 and
-                m.action ~= ACT_SYLVESTER_TWEETY_FIGHT and m.action & PREVENT_ACT_FLAGS == 0 and
-                not PREVENT_ACT_GROUPS[m.action & ACT_GROUP_MASK] then
+                m.action ~= ACT_SYLVESTER_TWEETY_FIGHT and not isActPrevented(m.action) then
                     m.vel.y = 20
                     set_mario_action(m, ACT_SYLVESTER_TWEETY_FIGHT, 0)
                 end

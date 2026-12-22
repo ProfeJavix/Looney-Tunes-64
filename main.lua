@@ -1,6 +1,7 @@
 -- name: [CS] Looney Tunes 64
 -- description: Play as the iconic Looney Tunes, complete with classic cartoon-inspired movesets and original voice acting!\n\n\\#333\\Profe\\#ff0\\Javix\\#fff\\: coding, movesets, some models setup and custom animations\nLotsaSpaget: character icons and end screen\nDrahnokks: Daffy's mallet animations\n\nModellers: Tilly, Tanooki and LotsaSpaget\n\nVoice Actors:\n-MarcusShawVA: Bugs Bunny\n-Gonz: Daffy Duck, Porky Pig, Elmer Fudd, Foghorn Leghorn\n-Chu-Pay: Marvin the Martian, Tasmanian Devil\n-Mr.VoiceBox: Yosemite Sam\n-Anniemaniac: Lola Bunny\n-ToonTone: Sylvester, Wile E. Coyote\n\nCustom Music:\n-Teraok: Merrily We Roll Along/The Merry-Go-Round Broke Down\n-Gonz: Smile Darn Ya Smile/Medley
 -- incompatible: cs
+-- category: cs
 
 --#region Localizations ---------------------------------------------------------------------
 
@@ -22,6 +23,7 @@ require('src/utils')
 require('src/defs')
 require('src/animations')
 require('src/cs-setup')
+local dialogues = require('src/dialogues')
 local bhvs = require('src/behaviors')
 local actions = require('src/actions')
 local hooks = require('src/hooks')
@@ -71,11 +73,14 @@ hook_mario_action(ACT_WILE_ROCKET_JUMP, actions.act_wile_rocket_jump)
 hook_event(HOOK_UPDATE, hooks.update)
 hook_event(HOOK_BEFORE_SET_MARIO_ACTION, hooks.before_set_mario_action)
 hook_event(HOOK_ON_INTERACT, hooks.on_interact)
+hook_event(HOOK_ON_LEVEL_INIT, hooks.on_level_init)
+hook_event(HOOK_ON_SYNC_VALID, hooks.on_sync_valid)
 hook_event(HOOK_ON_NAMETAGS_RENDER, hooks.on_nametags_render)
 hook_event(HOOK_ON_SEQ_LOAD, hooks.on_seq_load)
 hook_event(HOOK_ON_PLAY_SOUND, hooks.on_play_sound)
 hook_event(HOOK_ON_OBJECT_RENDER, hooks.on_object_render)
 hook_event(HOOK_ON_HUD_RENDER_BEHIND, hooks.on_hud_render_behind)
+hook_event(HOOK_ON_PACKET_RECEIVE, hooks.on_packet_receive)
 
 _G.charSelect.hook_allow_menu_open(hooks.allow_menu_open)
 _G.charSelect.hook_on_character_change(hooks.on_character_change)
@@ -87,5 +92,7 @@ _G.charSelect.character_hook_moveset(CT_MARVIN, HOOK_MARIO_UPDATE, hooks.marvin_
 _G.charSelect.character_hook_moveset(CT_LOLA, HOOK_ON_SET_MARIO_ACTION, hooks.bugs_lola_on_set_mario_action)
 _G.charSelect.character_hook_moveset(CT_LOLA, HOOK_BEFORE_PHYS_STEP, hooks.lola_before_phys_step)
 _G.charSelect.character_hook_moveset(CT_SAM, HOOK_MARIO_UPDATE, hooks.sam_mario_update)
+
+dialogues()
 
 hook_chat_command('lt-controls', 'Display the current LT64 character controls.', hooks.cmd_lt_controls)

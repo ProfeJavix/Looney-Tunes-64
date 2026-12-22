@@ -47,6 +47,14 @@ local playerTable = gPlayerSyncTable
 
 local hooks = {}
 
+LTD_CUR_DIALOGUES = {}
+for i = 0, MAX_PLAYERS - 1 do
+    LTD_CUR_DIALOGUES[i] = {}
+    LTD_CUR_DIALOGUES[i].curDialogue = nil
+    LTD_CUR_DIALOGUES[i].playedDialogues = {}
+    LTD_CUR_DIALOGUES[i].lowPriorityDialogueCooldown = 0
+end
+
 local STREAM_AS_SEQS = {
     [SEQ_EVENT_CUTSCENE_CREDITS] = {
         audio = audio_stream_load('Music Credits.ogg'),
@@ -64,6 +72,81 @@ local curPlayingSeqs = {}
 local menuWasOpen = false
 
 function hooks.update()
+
+    playerTable[0].inActSelector = obj_get_first_with_behavior_id(id_bhvActSelector) ~= nil
+
+    for i = 0, MAX_PLAYERS - 1 do
+        local curDialogue = LTD_CUR_DIALOGUES[i].curDialogue
+
+        if curDialogue then
+            if curDialogue.played then
+                curDialogue.duration = curDialogue.duration - 1
+            end
+
+            local m = states[i]
+            if nps[m.playerIndex].currAreaSyncValid and is_player_active(m) ~= 0 and curDialogue.duration > 0 then
+                curDialogue.cancelDelay = 0
+
+                if not curDialogue.played then
+                    if curDialogue.sample and curDialogue.sample.loaded then
+                        if i == 0 then
+                            audio_sample_play(curDialogue.sample, gGlobalSoundSource, 5)
+                        else
+                            audio_sample_play(curDialogue.sample, m.marioObj.header.gfx.cameraToObject, 5)
+                        end
+                    end
+                    djui_chat_message_create(curDialogue.subtitle)
+                    curDialogue.played = true
+                end
+
+                local voiceTable = _G.charSelect.character_get_voice(m)
+                for _, sample in pairs(voiceTable) do
+                    if type(sample) == "table" then
+                        for _, voice in pairs(sample) do
+                            if type(voice) ~= "string" then
+                                audio_sample_stop(voice)
+                            end
+                        end
+                    elseif type(sample) ~= "string" then
+                        audio_sample_stop(sample)
+                    end
+                end
+            else
+                if curDialogue.cancelDelay > 15 or curDialogue.duration <= 0 then
+                    if curDialogue.sample and curDialogue.sample.loaded then
+                        audio_sample_destroy(curDialogue.sample)
+                    end
+                    LTD_CUR_DIALOGUES[i].curDialogue = nil
+                elseif not playerTable[i].inActSelector then
+                    curDialogue.cancelDelay = curDialogue.cancelDelay + 1
+                end
+            end
+        end
+
+        for ltdIdx, dialogues in pairs(LTD_CUR_DIALOGUES[i].playedDialogues) do
+            local hasDialogues = false
+            for dialogueIdx, cooldown in pairs(dialogues) do
+                hasDialogues = true
+                if not curDialogue or (curDialogue.ltdIdx ~= ltdIdx and curDialogue.dialogueIdx ~= dialogueIdx) then
+                    if cooldown > 0 then
+                        dialogues[dialogueIdx] = dialogues[dialogueIdx] - 1
+                    end
+
+                    if dialogues[dialogueIdx] == 0 then
+                        dialogues[dialogueIdx] = nil
+                    end
+                end
+            end
+
+            if not hasDialogues then
+                LTD_CUR_DIALOGUES[i].playedDialogues[ltdIdx] = nil
+            end
+        end
+
+        if LTD_CUR_DIALOGUES[i].lowPriorityDialogueCooldown > 0 then
+            LTD_CUR_DIALOGUES[i].lowPriorityDialogueCooldown = LTD_CUR_DIALOGUES[i].lowPriorityDialogueCooldown - 1
+        end
+    end
 
     if playerTable[0].blockCTActsTimer > 0 then
         playerTable[0].blockCTActsTimer = playerTable[0].blockCTActsTimer - 1
@@ -139,6 +222,24 @@ function hooks.on_interact(m, o, intType, interacted)
     end
 end
 
+function hooks.on_level_init()
+
+    for i = 1, MAX_PLAYERS - 1 do
+        stopLTDialogues(i)
+    end
+
+    if playerTable[0].prevLevel ~= nps[0].currLevelNum then
+        stopLTDialogues(0, true)
+    end
+end
+
+function hooks.on_sync_valid()
+
+    if playerTable[0].inActSelector then return end
+
+    playerTable[0].prevLevel = nps[0].currLevelNum
+end
+
 ---@param idx integer
 function hooks.on_nametags_render(idx)
     if idx == 0 or _G.charSelect.character_get_current_number(idx) ~= CT_BUGS then return end
@@ -178,10 +279,10 @@ end
 function hooks.on_play_sound(soundId, pos)
 
     if soundId == SOUND_MENU_THANK_YOU_PLAYING_MY_GAME then
-        local clip = CT_THANKS_FOR_PLAYING_CLIPS[_G.charSelect.character_get_current_number()]
+        local audioName = CT_THANKS_FOR_PLAYING_CLIPS[_G.charSelect.character_get_current_number()]
 
-        if clip then
-            audio_sample_play(clip, pos, 5)
+        if audioName then
+            audio_sample_play(audio_sample_load(audioName), pos, 5)
             return 0
         end
     end
@@ -233,6 +334,21 @@ function hooks.on_hud_render_behind()
     endScreenAlpha = min(endScreenAlpha + 2, 255)
 end
 
+---@param dataTable table
+function hooks.on_packet_receive(dataTable)
+
+    local lt64Packet = dataTable.lt64Packet
+    if not lt64Packet then return end
+
+    local idx = getLocalFromGlobalIdx(dataTable.playerIdx)
+
+    if lt64Packet == PACKET_PLAY_LTD then
+        setPlayerLtDialogue(dataTable.ltdIdx, dataTable.dialogueIdx, idx, dataTable.isLowPriority)
+    elseif lt64Packet == PACKET_RESET_PLAYED_LTDS then
+        stopLTDialogues(idx)
+    end
+end
+
 function hooks.allow_menu_open()
     local noMenuActs = {
         [ACT_BUGS_LOLA_HOVER] = true,
@@ -271,8 +387,7 @@ function hooks.allow_menu_open()
 end
 
 ---@param prevChar integer
----@param curChar integer
-function hooks.on_character_change(prevChar, curChar)
+function hooks.on_character_change(prevChar, _)
     if not isLT64Char() then
         for player, stream in pairs(curPlayingSeqs) do
             local seqId = nil
@@ -296,6 +411,8 @@ function hooks.on_character_change(prevChar, curChar)
             play_music(SEQ_PLAYER_LEVEL, curSeqId, 0)
         end
     end
+
+    stopLTDialogues(0, true)
 end
 
 local JUMP_ACTIONS = {
@@ -363,8 +480,7 @@ function hooks.marvin_mario_update(m)
     if m.controller.buttonPressed == X_BUTTON and
     playerTable[m.playerIndex].blockCTActsTimer == 0 and
     m.floorHeight == m.pos.y and
-    m.action & (PREVENT_ACT_FLAGS) == 0 and
-    not PREVENT_ACT_GROUPS[m.action & ACT_GROUP_MASK] and
+    not isActPrevented(m.action) and
     m.action ~= ACT_MARVIN_SHOOT_LASER and m.action ~= ACT_MARVIN_GRAB_TNT then
         set_mario_action(m, ACT_MARVIN_GRAB_TNT, 0)
     end

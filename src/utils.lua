@@ -269,10 +269,111 @@ function moveProjectile(o, speed, stopFlags, hitFunc)
     return 0
 end
 
+---@param ltdIdx integer
+---@param dialogueIdx integer
+---@param localIdx? integer
+---@param isLowPriority? boolean
+---@param sync? boolean
+function setPlayerLtDialogue(ltdIdx, dialogueIdx, localIdx, isLowPriority, sync)
+
+    localIdx = ternary(localIdx and localIdx ~= -1, localIdx, 0)
+    isLowPriority = isLowPriority or false
+
+    local ct = _G.charSelect.character_get_current_number(localIdx)
+    if not ct then return end
+
+    local dialogue = ((LT_64_DIALOGUES[ct] or {})[ltdIdx] or {})[dialogueIdx]
+    local curDialogues = LTD_CUR_DIALOGUES[localIdx]
+
+    if not dialogue or
+    (isLowPriority and (curDialogues.curDialogue or curDialogues.lowPriorityDialogueCooldown ~= 0)) or
+    (not isLowPriority and curDialogues.curDialogue and curDialogues.lowPriorityDialogueCooldown == 0 ) or
+    (curDialogues.playedDialogues[ltdIdx] and curDialogues.playedDialogues[ltdIdx][dialogueIdx]) then return end
+
+
+    if curDialogues.curDialogue and curDialogues.curDialogue.sample then
+        audio_sample_destroy(curDialogues.curDialogue.sample)
+    end
+
+    curDialogues.curDialogue = {
+        ltdIdx = ltdIdx,
+        dialogueIdx = dialogueIdx,
+        sample = audio_sample_load(dialogue.voice),
+        subtitle = dialogue.subtitle,
+        duration = dialogue.duration or 40,
+        played = false,
+        cancelDelay = 0
+    }
+
+    local ltdInfo = LTD_TRIGGERS[ltdIdx]
+    local cooldown = 0
+    if dialogue.maxCooldown then
+        cooldown = dialogue.maxCooldown
+    else
+        cooldown = ternary(ltdInfo.resetOnLevelChange, -1, ltdInfo.maxCooldown or cooldown)
+    end
+    curDialogues.playedDialogues[ltdIdx] = curDialogues.playedDialogues[ltdIdx] or {}
+    curDialogues.playedDialogues[ltdIdx][dialogueIdx] = cooldown
+
+    if isLowPriority then
+        curDialogues.lowPriorityDialogueCooldown = math.max(0, cooldown) + 1800
+    end
+
+    if sync then
+        network_send(true, {
+            lt64Packet = PACKET_PLAY_LTD,
+            ltdIdx = ltdIdx,
+            dialogueIdx = dialogueIdx,
+            playerIdx = nps[0].globalIndex,
+            isLowPriority = isLowPriority
+        })
+    end
+end
+
+---@param idx? integer
+---@param sync? boolean
+function stopLTDialogues(idx, sync)
+
+    idx = idx or 0
+
+    local curDialogues = LTD_CUR_DIALOGUES[idx]
+    if curDialogues.curDialogue and curDialogues.curDialogue.sample and curDialogues.curDialogue.sample.loaded then
+        audio_sample_destroy(curDialogues.curDialogue.sample)
+    end
+
+    curDialogues.curDialogue = nil
+    curDialogues.playedDialogues = {}
+    curDialogues.lowPriorityDialogueCooldown = 0
+
+    if sync then
+        network_send(true, { lt64Packet = PACKET_RESET_PLAYED_LTDS, playerIdx = nps[idx].globalIndex })
+    end
+end
+
 ---@param localIdx? integer
 ---@return boolean
 function isLT64Char(localIdx)
     return LT_64_CHARS[_G.charSelect.character_get_current_number(localIdx)]
+end
+
+local PREVENT_ACT_FLAGS = (
+	ACT_FLAG_INVULNERABLE |
+	ACT_FLAG_THROWING |
+	ACT_FLAG_RIDING_SHELL |
+	ACT_FLAG_SWIMMING_OR_FLYING |
+	ACT_FLAG_BUTT_OR_STOMACH_SLIDE
+)
+
+local PREVENT_ACT_GROUPS = {
+    [ACT_GROUP_CUTSCENE] = true,
+    [ACT_GROUP_SUBMERGED] = true,
+	[ACT_GROUP_AUTOMATIC] = true
+}
+
+---@param act integer
+---@return boolean
+function isActPrevented(act)
+    return act & PREVENT_ACT_FLAGS ~= 0 or PREVENT_ACT_GROUPS[act & ACT_GROUP_MASK]
 end
 
 ---@param o Object

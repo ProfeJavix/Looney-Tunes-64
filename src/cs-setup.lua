@@ -2,7 +2,6 @@
 
 local abs_angle_diff = abs_angle_diff
 local atan2s = atan2s
-local audio_sample_load = audio_sample_load
 local collision_get_temp_wall_collision_data = collision_get_temp_wall_collision_data
 local find_floor = find_floor
 local find_wall_collisions = find_wall_collisions
@@ -62,7 +61,7 @@ local function addLooneyTunesChar(data)
 
     local thanksClip = data.id .. '-thanks-for-playing.ogg'
     if mod_file_exists('sound/' .. thanksClip) then
-        CT_THANKS_FOR_PLAYING_CLIPS[ct] = audio_sample_load(thanksClip)
+        CT_THANKS_FOR_PLAYING_CLIPS[ct] = thanksClip
     end
 
     if data.replaceActs then
@@ -1214,52 +1213,52 @@ CT_WILE = addLooneyTunesChar({
         }
     },
     voices = {
-        [CHAR_SOUND_OKEY_DOKEY] = { 'Wile E Okey Dokey.ogg', 'Wile E Hello.ogg', 'Wile E Itsa Me.ogg' }, -- Starting game
-        [CHAR_SOUND_LETS_A_GO] = 'Wile E Letsa Go.ogg',                                                  -- Starting level
-        [CHAR_SOUND_GAME_OVER] = 'Wile E Game Over.ogg',                                                 -- Game Overed
-        [CHAR_SOUND_PUNCH_YAH] = 'Wile E Yah.ogg',                                                       -- Punch 1
-        [CHAR_SOUND_PUNCH_WAH] = 'Wile E Yah.ogg',                                                       -- Punch 2
-        [CHAR_SOUND_PUNCH_HOO] = 'Wile E Hoo.ogg',                                                       -- Punch 3
-        [CHAR_SOUND_YAH_WAH_HOO] = { 'Wile E Yah Wah Hoo.ogg', 'Wile E Yah Wah Hoo 2.ogg' },             -- First Jump Sounds
-        [CHAR_SOUND_HOOHOO] = 'Wile E Hoohoo.ogg',                                                       -- Second jump sound
-        [CHAR_SOUND_YAHOO_WAHA_YIPPEE] = { 'Wile E Yahoo.ogg', 'Wile E Yippee.ogg' },                    -- Triple jump sounds
-        [CHAR_SOUND_UH] = 'Wile E Uh.ogg',                                                               -- Soft wall bonk
-        [CHAR_SOUND_UH2] = 'Wile E Uh.ogg',                                                              -- Quick ledge get up
-        [CHAR_SOUND_UH2_2] = 'Wile E Uh.ogg',                                                            -- Landing after long jump
-        [CHAR_SOUND_DOH] = 'Wile E Uh.ogg',                                                              -- Hard wall bonk
-        [CHAR_SOUND_OOOF] = 'Wile E Uh.ogg',                                                             -- Attacked in air
-        [CHAR_SOUND_OOOF2] = 'Wile E Uh.ogg',                                                            -- Land from hard bonk
-        [CHAR_SOUND_HAHA] = 'Wile E Haha.ogg',                                                           -- Landing triple jump
-        [CHAR_SOUND_HAHA_2] = 'Wile E Haha.ogg',                                                         -- Landing in water from big fall
-        [CHAR_SOUND_YAHOO] = 'Wile E Yahoo.ogg',                                                         -- Long jump
-        [CHAR_SOUND_DOH] = 'Wile E Uh.ogg',                                                              -- Long jump wall bonk
-        [CHAR_SOUND_WHOA] = 'Wile E Whoa.ogg',                                                           -- Grabbing ledge
-        [CHAR_SOUND_EEUH] = 'Wile E Eeuh.ogg',                                                           -- Climbing over ledge
-        [CHAR_SOUND_WAAAOOOW] = 'Wile E Waaaooow.ogg',                                                   -- Falling a long distance
-        [CHAR_SOUND_TWIRL_BOUNCE] = 'Wile E Twirl Bounce.ogg',                                           -- Bouncing off of a flower spring
-        [CHAR_SOUND_GROUND_POUND_WAH] = 'Wile E Yah Wah Hoo 2.ogg',                                      -- Ground Pound after startup
-        [CHAR_SOUND_WAH2] = 'Wile E Yah Wah Hoo 2.ogg',                                                  -- Throwing something
-        [CHAR_SOUND_HRMM] = 'Wile E Hrmm.ogg',                                                           -- Lifting something
-        [CHAR_SOUND_HERE_WE_GO] = 'Wile E Here We Go.ogg',                                               -- Star get
-        [CHAR_SOUND_SO_LONGA_BOWSER] = 'Wile E So Longa Bowser.ogg',                                     -- Throwing Bowser
+        [CHAR_SOUND_OKEY_DOKEY] = { 'Wile Okey Dokey.ogg', 'Wile Hello.ogg', 'Wile Itsa Me.ogg' }, -- Starting game
+        [CHAR_SOUND_LETS_A_GO] = 'Wile Letsa Go.ogg',                                                  -- Starting level
+        [CHAR_SOUND_GAME_OVER] = 'Wile Game Over.ogg',                                                 -- Game Overed
+        [CHAR_SOUND_PUNCH_YAH] = 'Wile Yah.ogg',                                                       -- Punch 1
+        [CHAR_SOUND_PUNCH_WAH] = 'Wile Yah.ogg',                                                       -- Punch 2
+        [CHAR_SOUND_PUNCH_HOO] = 'Wile Hoo.ogg',                                                       -- Punch 3
+        [CHAR_SOUND_YAH_WAH_HOO] = { 'Wile Yah Wah Hoo.ogg', 'Wile Yah Wah Hoo 2.ogg' },             -- First Jump Sounds
+        [CHAR_SOUND_HOOHOO] = 'Wile Hoohoo.ogg',                                                       -- Second jump sound
+        [CHAR_SOUND_YAHOO_WAHA_YIPPEE] = { 'Wile Yahoo.ogg', 'Wile Yippee.ogg' },                    -- Triple jump sounds
+        [CHAR_SOUND_UH] = 'Wile Uh.ogg',                                                               -- Soft wall bonk
+        [CHAR_SOUND_UH2] = 'Wile Uh.ogg',                                                              -- Quick ledge get up
+        [CHAR_SOUND_UH2_2] = 'Wile Uh.ogg',                                                            -- Landing after long jump
+        [CHAR_SOUND_DOH] = 'Wile Uh.ogg',                                                              -- Hard wall bonk
+        [CHAR_SOUND_OOOF] = 'Wile Uh.ogg',                                                             -- Attacked in air
+        [CHAR_SOUND_OOOF2] = 'Wile Uh.ogg',                                                            -- Land from hard bonk
+        [CHAR_SOUND_HAHA] = 'Wile Haha.ogg',                                                           -- Landing triple jump
+        [CHAR_SOUND_HAHA_2] = 'Wile Haha.ogg',                                                         -- Landing in water from big fall
+        [CHAR_SOUND_YAHOO] = 'Wile Yahoo.ogg',                                                         -- Long jump
+        [CHAR_SOUND_DOH] = 'Wile Uh.ogg',                                                              -- Long jump wall bonk
+        [CHAR_SOUND_WHOA] = 'Wile Whoa.ogg',                                                           -- Grabbing ledge
+        [CHAR_SOUND_EEUH] = 'Wile Eeuh.ogg',                                                           -- Climbing over ledge
+        [CHAR_SOUND_WAAAOOOW] = 'Wile Waaaooow.ogg',                                                   -- Falling a long distance
+        [CHAR_SOUND_TWIRL_BOUNCE] = 'Wile Twirl Bounce.ogg',                                           -- Bouncing off of a flower spring
+        [CHAR_SOUND_GROUND_POUND_WAH] = 'Wile Yah Wah Hoo 2.ogg',                                      -- Ground Pound after startup
+        [CHAR_SOUND_WAH2] = 'Wile Yah Wah Hoo 2.ogg',                                                  -- Throwing something
+        [CHAR_SOUND_HRMM] = 'Wile Hrmm.ogg',                                                           -- Lifting something
+        [CHAR_SOUND_HERE_WE_GO] = 'Wile Here We Go.ogg',                                               -- Star get
+        [CHAR_SOUND_SO_LONGA_BOWSER] = 'Wile So Longa Bowser.ogg',                                     -- Throwing Bowser
         --DAMAGE
-        [CHAR_SOUND_ATTACKED] = 'Wile E Attacked.ogg',                                                   -- Damaged
-        [CHAR_SOUND_PANTING] = 'Wile E Panting.ogg',                                                     -- Low health
-        [CHAR_SOUND_PANTING_COLD] = 'Wile E Panting.ogg',                                                -- Getting cold
-        [CHAR_SOUND_ON_FIRE] = 'Wile E On Fire.ogg',                                                     -- Burned
+        [CHAR_SOUND_ATTACKED] = 'Wile Attacked.ogg',                                                   -- Damaged
+        [CHAR_SOUND_PANTING] = 'Wile Panting.ogg',                                                     -- Low health
+        [CHAR_SOUND_PANTING_COLD] = 'Wile Panting.ogg',                                                -- Getting cold
+        [CHAR_SOUND_ON_FIRE] = 'Wile On Fire.ogg',                                                     -- Burned
         --SLEEP SOUNDS
-        [CHAR_SOUND_IMA_TIRED] = 'Wile E Ima Tired.ogg',                                                 -- Mario feeling tired
-        [CHAR_SOUND_YAWNING] = 'Wile E Yawning.ogg',                                                     -- Mario yawning before he sits down to sleep
-        [CHAR_SOUND_SNORING3] = 'Wile E Snoring3.ogg',                                                   -- Sleep talking / mumbling
+        [CHAR_SOUND_IMA_TIRED] = 'Wile Ima Tired.ogg',                                                 -- Mario feeling tired
+        [CHAR_SOUND_YAWNING] = 'Wile Yawning.ogg',                                                     -- Mario yawning before he sits down to sleep
+        [CHAR_SOUND_SNORING3] = 'Wile Snoring3.ogg',                                                   -- Sleep talking / mumbling
         --COUGHING (USED IN THE GAS MAZE)
-        [CHAR_SOUND_COUGHING1] = 'Wile E Panting.ogg',                                                   -- Cough take 1
-        [CHAR_SOUND_COUGHING2] = 'Wile E Panting.ogg',                                                   -- Cough take 2
-        [CHAR_SOUND_COUGHING3] = 'Wile E Panting.ogg',                                                   -- Cough take 3
+        [CHAR_SOUND_COUGHING1] = 'Wile Panting.ogg',                                                   -- Cough take 1
+        [CHAR_SOUND_COUGHING2] = 'Wile Panting.ogg',                                                   -- Cough take 2
+        [CHAR_SOUND_COUGHING3] = 'Wile Panting.ogg',                                                   -- Cough take 3
         --DEATH
-        [CHAR_SOUND_DYING] = 'Wile E Dying.ogg',                                                         -- Dying from damage
-        [CHAR_SOUND_DROWNING] = 'Wile E Dying.ogg',                                                      -- Running out of air underwater
+        [CHAR_SOUND_DYING] = 'Wile Dying.ogg',                                                         -- Dying from damage
+        [CHAR_SOUND_DROWNING] = 'Wile Dying.ogg',                                                      -- Running out of air underwater
         [CHAR_SOUND_MAMA_MIA] =
-        'Wile E Mama Mia.ogg'                                                                            -- Booted out of level
+        'Wile Mama Mia.ogg'                                                                            -- Booted out of level
     },
     replaceActs = {
         acts = { ACT_WILE_AIR_WALK, ACT_WILE_ROCKET_JUMP },

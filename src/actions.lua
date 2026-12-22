@@ -945,9 +945,7 @@ function acts.act_taz_tornado(m)
                 local bhvId = get_id_from_behavior(vic.behavior)
                 if bhvId == id_bhvMario then
                     local nm = states[vic.oBehParams - 1]
-                    if is_player_active(nm) ~= 0 and
-                    nm.action & PREVENT_ACT_FLAGS == 0 and
-                    not PREVENT_ACT_GROUPS[nm.action & ACT_GROUP_MASK] then
+                    if is_player_active(nm) ~= 0 and not isActPrevented(nm.action) then
                         hurt_and_set_mario_action(nm, ACT_CAUGHT_IN_TAZ_TORNADO, nps[m.playerIndex].globalIndex, 0)
                     end
                 elseif get_object_list_from_behavior(vic.behavior) ~= OBJ_LIST_SURFACE and
