@@ -529,16 +529,16 @@ addLTDialogueData({
                 param = LEVEL_BOB
             },
             {
+                voice = 'Porky LTD Level Entry HMC.ogg',
+                subtitle = "Alright, folks, remember where we parked! Heheheheheh!",
+                duration = 110,
+                param = LEVEL_HMC
+            },
+            {
                 voice = 'Porky LTD Level Entry LLL.ogg',
                 subtitle = "Gosh, something smells good! I wonder what's cooking!",
                 duration = 110,
                 param = LEVEL_LLL
-            },
-            {
-                voice = 'Porky LTD Level Entry THI.ogg',
-                subtitle = "This place is screwier than Wackyland! Maybe I'll see a dodo!",
-                duration = 128,
-                param = LEVEL_THI
             },
             {
                 voice = 'Porky LTD Level Entry THI.ogg',
@@ -582,18 +582,6 @@ addLTDialogueData({
                     area = 1,
                     checkFunc = function (_, p2)
                         return p2.pos.y > -2500
-                    end
-                }
-            },
-            {
-                voice = 'Porky LTD Spot HMC Maze.ogg',
-                subtitle = "Alright, folks, remember where we parked! Heheheheheh!",
-                duration = 110,
-                param = {
-                    lvl = LEVEL_HMC,
-                    area = 1,
-                    checkFunc = function (_, p2)
-                        return math.abs(find_poison_gas_level(p2.pos.x, p2.pos.z) - p2.pos.y) < 100
                     end
                 }
             }
