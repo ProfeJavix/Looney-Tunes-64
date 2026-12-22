@@ -17,7 +17,6 @@ local upper = string.upper
 --#endregion --------------------------------------------------------------------------------
 
 local LOONEY_TUNES_64 = get_active_mod().name
-CT_THANKS_FOR_PLAYING_CLIPS = {}
 CT_REPLACE_ACTS = {} ---@type ReplaceActInfo[]
 LT_64_CHARS = {}
 LT_64_CONTROLS = {} ---@type ControlsInfo[]
@@ -57,11 +56,6 @@ local function addLooneyTunesChar(data)
 
     if data.voices then
         _G.charSelect.character_add_voice(data.model, data.voices)
-    end
-
-    local thanksClip = data.id .. '-thanks-for-playing.ogg'
-    if mod_file_exists('sound/' .. thanksClip) then
-        CT_THANKS_FOR_PLAYING_CLIPS[ct] = thanksClip
     end
 
     if data.replaceActs then
@@ -158,7 +152,9 @@ CT_BUGS = addLooneyTunesChar({
         --DEATH
         [CHAR_SOUND_DYING] = 'Bugs Dying.ogg',                                                     -- Dying from damage
         [CHAR_SOUND_DROWNING] = 'Bugs Drowning.ogg',                                               -- Running out of air underwater
-        [CHAR_SOUND_MAMA_MIA] = 'Bugs Mama Mia.ogg'                                                -- Booted out of level
+        [CHAR_SOUND_MAMA_MIA] = 'Bugs Mama Mia.ogg',                                               -- Booted out of level
+        [SOUND_MENU_THANK_YOU_PLAYING_MY_GAME] = 'Bugs Thanks For Playing.ogg'                    -- Ending screen thanks for playing
+
     },
     replaceActs = {
         acts = { ACT_BUGS_LOLA_HOVER, ACT_BUGS_DIVE_POUND },
@@ -280,8 +276,8 @@ CT_DAFFY = addLooneyTunesChar({
         --DEATH
         [CHAR_SOUND_DYING] = 'Daffy Dying.ogg',                                                       -- Dying from damage
         [CHAR_SOUND_DROWNING] = 'Daffy Drowning.ogg',                                                 -- Running out of air underwater
-        [CHAR_SOUND_MAMA_MIA] =
-        'Daffy Mama Mia.ogg'                                                                          -- Booted out of level
+        [CHAR_SOUND_MAMA_MIA] = 'Daffy Mama Mia.ogg',                                               -- Booted out of level
+        [SOUND_MENU_THANK_YOU_PLAYING_MY_GAME] = 'Daffy Thanks For Playing.ogg'                    -- Ending screen thanks for playing
     },
     replaceActs = {
         acts = { ACT_DAFFY_MALLET_SWING, ACT_DAFFY_MALLET_POUND, ACT_DAFFY_POUND },
@@ -342,23 +338,23 @@ CT_PORKY = addLooneyTunesChar({
         [CHAR_SOUND_PUNCH_YAH] = 'Porky Yah.ogg',                                                     -- Punch 1
         [CHAR_SOUND_PUNCH_WAH] = 'Porky Wah.ogg',                                                     -- Punch 2
         [CHAR_SOUND_PUNCH_HOO] = 'Porky Hoo.ogg',                                                     -- Punch 3
-        [CHAR_SOUND_YAH_WAH_HOO] = 'Porky Yah Wah Hoo.ogg',                             -- First Jump Sounds
+        [CHAR_SOUND_YAH_WAH_HOO] = 'Porky Yah Wah Hoo.ogg',                                           -- First Jump Sounds
         [CHAR_SOUND_HOOHOO] = 'Porky Hoohoo.ogg',                                                     -- Second jump sound
         [CHAR_SOUND_YAHOO_WAHA_YIPPEE] = { 'Porky Yahoo.ogg', 'Porky Waha.ogg', 'Porky Yippee.ogg' }, -- Triple jump sounds
         [CHAR_SOUND_UH] = 'Porky Uh.ogg',                                                             -- Soft wall bonk
         [CHAR_SOUND_UH2] = 'Porky Uh2.ogg',                                                           -- Quick ledge get up
-        [CHAR_SOUND_UH2_2] = 'Porky Uh2_2.ogg',                                                         -- Landing after long jump
+        [CHAR_SOUND_UH2_2] = 'Porky Uh2_2.ogg',                                                       -- Landing after long jump
         [CHAR_SOUND_DOH] = 'Porky Doh.ogg',                                                           -- Hard wall bonk
-        [CHAR_SOUND_OOOF] = 'Porky Ooof.ogg',                                                          -- Attacked in air
+        [CHAR_SOUND_OOOF] = 'Porky Ooof.ogg',                                                         -- Attacked in air
         [CHAR_SOUND_OOOF2] = 'Porky Ooof2.ogg',                                                       -- Land from hard bonk
         [CHAR_SOUND_HAHA] = 'Porky Haha.ogg',                                                         -- Landing triple jump
         [CHAR_SOUND_HAHA_2] = 'Porky Haha.ogg',                                                       -- Landing in water from big fall
         [CHAR_SOUND_YAHOO] = 'Porky Yahoo.ogg',                                                       -- Long jump
         [CHAR_SOUND_WHOA] = 'Porky Whoa.ogg',                                                         -- Grabbing ledge
-        [CHAR_SOUND_EEUH] = 'Porky Eeuh.ogg',                                                        -- Climbing over ledge
+        [CHAR_SOUND_EEUH] = 'Porky Eeuh.ogg',                                                         -- Climbing over ledge
         [CHAR_SOUND_WAAAOOOW] = 'Porky Waaaooow.ogg',                                                 -- Falling a long distance
         [CHAR_SOUND_TWIRL_BOUNCE] = 'Porky Twirl Bounce.ogg',                                         -- Bouncing off of a flower spring
-        [CHAR_SOUND_GROUND_POUND_WAH] = 'Porky Ground Pound Wah.ogg',                                              -- Ground Pound after startup
+        [CHAR_SOUND_GROUND_POUND_WAH] = 'Porky Ground Pound Wah.ogg',                                 -- Ground Pound after startup
         [CHAR_SOUND_WAH2] = 'Porky Wah2.ogg',                                                         -- Throwing something
         [CHAR_SOUND_HRMM] = 'Porky Hrmm.ogg',                                                         -- Lifting something
         [CHAR_SOUND_HERE_WE_GO] = 'Porky Here We Go.ogg',                                             -- Star get
@@ -381,12 +377,10 @@ CT_PORKY = addLooneyTunesChar({
         --DEATH
         [CHAR_SOUND_DYING] = 'Porky Dying.ogg',                                                       -- Dying from damage
         [CHAR_SOUND_DROWNING] = 'Porky Drowning.ogg',                                                 -- Running out of air underwater
-        [CHAR_SOUND_MAMA_MIA] =
-        'Porky Mama Mia.ogg'                                                                          -- Booted out of level
+        [CHAR_SOUND_MAMA_MIA] = 'Porky Mama Mia.ogg',                                                 -- Booted out of level
+        [SOUND_MENU_THANK_YOU_PLAYING_MY_GAME] = 'Porky Thanks For Playing.ogg'                       -- Ending screen thanks for playing
     },
-    controls = {
-        'T-t-thats all folks!'
-    }
+    controls = { 'T-t-thats all folks!' }
 })
 
 CT_ELMER = addLooneyTunesChar({
@@ -473,8 +467,8 @@ CT_ELMER = addLooneyTunesChar({
         --DEATH
         [CHAR_SOUND_DYING] = 'Elmer Dying.ogg',                                                       -- Dying from damage
         [CHAR_SOUND_DROWNING] = 'Elmer Drowning.ogg',                                                 -- Running out of air underwater
-        [CHAR_SOUND_MAMA_MIA] =
-        'Elmer Mama Mia.ogg'                                                                          -- Booted out of level
+        [CHAR_SOUND_MAMA_MIA] = 'Elmer Mama Mia.ogg',                                               -- Booted out of level
+        [SOUND_MENU_THANK_YOU_PLAYING_MY_GAME] = 'Elmer Thanks For Playing.ogg'                    -- Ending screen thanks for playing
     },
     replaceActs = {
         acts = { ACT_ELMER_SHOOT_SHOTGUN, ACT_ELMER_AIR_SHOOT_SHOTGUN },
@@ -568,7 +562,8 @@ CT_SYLVESTER = addLooneyTunesChar({
         --DEATH
         [CHAR_SOUND_DYING] = 'Sylvester Dying.ogg',                                                     -- Dying from damage
         [CHAR_SOUND_DROWNING] = 'Sylvester Dying.ogg',                                               -- Running out of air underwater
-        [CHAR_SOUND_MAMA_MIA] = 'Sylvester Mama Mia.ogg'                                                -- Booted out of level
+        [CHAR_SOUND_MAMA_MIA] = 'Sylvester Mama Mia.ogg',                                               -- Booted out of level
+        [SOUND_MENU_THANK_YOU_PLAYING_MY_GAME] = 'Sylvester Thanks For Playing.ogg'                    -- Ending screen thanks for playing
     },
     replaceActs = {
         acts = { ACT_SYLVESTER_WALL_CRAWL, ACT_SYLVESTER_TWEETY_GLIDE },
@@ -688,8 +683,8 @@ CT_MARVIN = addLooneyTunesChar({
         --DEATH
         [CHAR_SOUND_DYING] = 'Marvin Dying.ogg',                                                         -- Dying from damage
         [CHAR_SOUND_DROWNING] = 'Marvin Drowning.ogg',                                                   -- Running out of air underwater
-        [CHAR_SOUND_MAMA_MIA] =
-        'Marvin Mama Mia.ogg'                                                                            -- Booted out of level
+        [CHAR_SOUND_MAMA_MIA] = 'Marvin Mama Mia.ogg',                                               -- Booted out of level
+        [SOUND_MENU_THANK_YOU_PLAYING_MY_GAME] = 'Marvin Thanks For Playing.ogg'                    -- Ending screen thanks for playing
     },
     replaceActs = {
         acts = { ACT_MARVIN_SHOOT_LASER, ACT_MARVIN_AIR_SHOOT_LASER },
@@ -788,8 +783,8 @@ CT_TAZ = addLooneyTunesChar({
         --DEATH
         [CHAR_SOUND_DYING] = 'Taz Dying.ogg',                                                   -- Dying from damage
         [CHAR_SOUND_DROWNING] = 'Taz Drowning.ogg',                                             -- Running out of air underwater
-        [CHAR_SOUND_MAMA_MIA] =
-        'Taz Mama Mia.ogg'                                                                      -- Booted out of level
+        [CHAR_SOUND_MAMA_MIA] = 'Taz Mama Mia.ogg',                                               -- Booted out of level
+        [SOUND_MENU_THANK_YOU_PLAYING_MY_GAME] = 'Taz Thanks For Playing.ogg'                    -- Ending screen thanks for playing
     },
     replaceActs = {
         acts = { ACT_TAZ_TORNADO_START, ACT_TAZ_TORNADO_ATTACK },
@@ -914,8 +909,8 @@ CT_FOGHORN = addLooneyTunesChar({
         --DEATH
         [CHAR_SOUND_DYING] = 'Foghorn Dying.ogg',                                                           -- Dying from damage
         [CHAR_SOUND_DROWNING] = 'Foghorn Drowning.ogg',                                                     -- Running out of air underwater
-        [CHAR_SOUND_MAMA_MIA] =
-        'Foghorn Mama Mia.ogg'                                                                              -- Booted out of level
+        [CHAR_SOUND_MAMA_MIA] = 'Foghorn Mama Mia.ogg',                                               -- Booted out of level
+        [SOUND_MENU_THANK_YOU_PLAYING_MY_GAME] = 'Foghorn Thanks For Playing.ogg'                    -- Ending screen thanks for playing
     },
     replaceActs = {
         acts = { ACT_FOGHORN_SLAP_CHARGE },
@@ -1014,7 +1009,8 @@ CT_LOLA = addLooneyTunesChar({
         --DEATH
         [CHAR_SOUND_DYING] = 'Lola Dying.ogg',                                                     -- Dying from damage
         [CHAR_SOUND_DROWNING] = 'Lola Drowning.ogg',                                               -- Running out of air underwater
-        [CHAR_SOUND_MAMA_MIA] = 'Lola Mama Mia.ogg'                                                -- Booted out of level
+        [CHAR_SOUND_MAMA_MIA] = 'Lola Mama Mia.ogg',                                               -- Booted out of level
+        [SOUND_MENU_THANK_YOU_PLAYING_MY_GAME] = 'Lola Thanks For Playing.ogg'                    -- Ending screen thanks for playing
     },
     replaceActs = {
         acts = { ACT_BUGS_LOLA_HOVER, ACT_LOLA_SLAM_DUNK },
@@ -1151,7 +1147,8 @@ CT_SAM = addLooneyTunesChar({
         --DEATH
         [CHAR_SOUND_DYING] = 'Sam Dying.ogg',                                                   -- Dying from damage
         [CHAR_SOUND_DROWNING] = 'Sam Drowning.ogg',                                             -- Running out of air underwater
-        [CHAR_SOUND_MAMA_MIA] = 'Sam Mama Mia.ogg'                                              -- Booted out of level
+        [CHAR_SOUND_MAMA_MIA] = 'Sam Mama Mia.ogg',                                               -- Booted out of level
+        [SOUND_MENU_THANK_YOU_PLAYING_MY_GAME] = 'Sam Thanks For Playing.ogg'                    -- Ending screen thanks for playing
     },
     replaceActs = {
         acts = { ACT_SAM_SHOOT_PISTOL, ACT_SAM_SHOULDER_BASH },
@@ -1257,8 +1254,8 @@ CT_WILE = addLooneyTunesChar({
         --DEATH
         [CHAR_SOUND_DYING] = 'Wile Dying.ogg',                                                         -- Dying from damage
         [CHAR_SOUND_DROWNING] = 'Wile Dying.ogg',                                                      -- Running out of air underwater
-        [CHAR_SOUND_MAMA_MIA] =
-        'Wile Mama Mia.ogg'                                                                            -- Booted out of level
+        [CHAR_SOUND_MAMA_MIA] = 'Wile Mama Mia.ogg',                                               -- Booted out of level
+        [SOUND_MENU_THANK_YOU_PLAYING_MY_GAME] = 'Foghorn Thanks For Playing.ogg'                    -- Ending screen thanks for playing
     },
     replaceActs = {
         acts = { ACT_WILE_AIR_WALK, ACT_WILE_ROCKET_JUMP },

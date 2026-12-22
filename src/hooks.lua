@@ -89,11 +89,7 @@ function hooks.update()
 
                 if not curDialogue.played then
                     if curDialogue.sample and curDialogue.sample.loaded then
-                        if i == 0 then
-                            audio_sample_play(curDialogue.sample, gGlobalSoundSource, 5)
-                        else
-                            audio_sample_play(curDialogue.sample, m.marioObj.header.gfx.cameraToObject, 5)
-                        end
+                        audio_sample_play(curDialogue.sample, m.pos, 2)
                     end
                     djui_chat_message_create(curDialogue.subtitle)
                     curDialogue.played = true
@@ -120,6 +116,10 @@ function hooks.update()
                 elseif not playerTable[i].inActSelector then
                     curDialogue.cancelDelay = curDialogue.cancelDelay + 1
                 end
+            end
+
+            if is_game_paused() and curDialogue.sample and curDialogue.sample.loaded then
+                audio_sample_destroy(curDialogue.sample)
             end
         end
 
@@ -271,20 +271,6 @@ function hooks.on_seq_load(player, seqId)
         audio_stream_play(replaceInfo.audio, true, sequence_player_get_volume(player))
         curPlayingSeqs[player] = replaceInfo.audio
         return 0
-    end
-end
-
----@param soundId integer
----@param pos Vec3f
-function hooks.on_play_sound(soundId, pos)
-
-    if soundId == SOUND_MENU_THANK_YOU_PLAYING_MY_GAME then
-        local audioName = CT_THANKS_FOR_PLAYING_CLIPS[_G.charSelect.character_get_current_number()]
-
-        if audioName then
-            audio_sample_play(audio_sample_load(audioName), pos, 5)
-            return 0
-        end
     end
 end
 

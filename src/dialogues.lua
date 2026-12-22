@@ -195,7 +195,7 @@ local bossBhvs = {
     },
     [id_bhvBalconyBigBoo] = {
         startCheck = function(m, o)
-            return o.oAction == 1 and m.currentRoom == o.oRoom
+            return o.oAction == 1 and m.currentRoom == o.oRoom and math.abs(m.pos.y - o.oPosY) < 200
         end,
         endCheck = function(m, o)
             return o.oAction == 3 and o.oHealth == 1 and o.oTimer == 0 and nearest_mario_state_to_object(o) == m
@@ -399,7 +399,7 @@ LTD_BEFORE_MARIO_ACTION = addLTDTriggerData({
         elseif doorActs[m.action] and incAct == ACT_IDLE then
             if m.interactObj and (m.interactObj.oInteractType == INTERACT_DOOR or m.interactObj.oInteractType == INTERACT_WARP_DOOR) then
                 local num = 0
-                for bhvId in pairs({ id_bhvDoor, id_bhvDoorWarp, id_bhvStarDoor }) do
+                for _, bhvId in ipairs({ id_bhvDoor, id_bhvDoorWarp, id_bhvStarDoor }) do
                     local o = obj_get_first_with_behavior_id(bhvId)
                     while o do
                         num = num + 1
@@ -664,7 +664,7 @@ addLTDialogueData({
                 param = 2
             },
             {
-                voice = 'Porky Exit Dialog Star.ogg',
+                voice = 'Porky LTD Exit Dialog Star.ogg',
                 subtitle = "'tweren't nothing!",
                 duration = 50,
                 param = 3
@@ -898,7 +898,7 @@ addLTDialogueData({
                 voice = 'Porky LTD Interact Attacked Enemy.ogg',
                 subtitle = "Good riddance, you screwy thing you!",
                 duration = 85,
-                param = { intType = INT_STATUS_WAS_ATTACKED },
+                param = { intValue = INT_STATUS_WAS_ATTACKED },
                 maxCooldown = 5400
             },
             {
