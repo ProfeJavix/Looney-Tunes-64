@@ -560,13 +560,13 @@ addLTDialogueData({
         },
         [LTD_AREA_ENTRY] = {
             {
-                voice = 'Porky LTD Area Entry LLL 2.ogg',
+                voice = 'Porky LTD Area Entry LLL Volcano.ogg',
                 subtitle = "You know... I'm starting to realize what that bacon-like smell was.",
                 duration = 135,
                 param = { lvl = LEVEL_LLL, area = 2 }
             },
             {
-                voice = 'Porky LTD Area Entry SSL 2.ogg',
+                voice = 'Porky LTD Area Entry SSL Pyramid.ogg',
                 subtitle = "Watch out for booby tra-eh-b-b-booby tr-eh- keep your eyes peeled.",
                 duration = 120,
                 param = { lvl = LEVEL_SSL, area = 2 }
@@ -919,6 +919,348 @@ addLTDialogueData({
                 voice = 'Porky LTD Pvp Was Attacked.ogg',
                 subtitle = "Oh brother. That's just not ni-n-eh- that's unfair.",
                 duration = 142,
+                param = { wasAttacked = true },
+                maxCooldown = 1800
+            }
+        }
+    }
+})
+
+addLTDialogueData({
+    charName = '\\#ffffff\\Foghorn',
+    ct = CT_FOGHORN,
+    dialogues = {
+        [LTD_LEVEL_ENTRY] = {
+            {
+                voice = 'Foghorn LTD Level Entry BOB.ogg',
+                subtitle = "The little bomb folks have their war faces on! HUT TWO THREE FOUR!",
+                duration = 137,
+                param = LEVEL_BOB
+            },
+            {
+                voice = 'Foghorn LTD Level Entry JRB.ogg',
+                subtitle = "I always wanted a day at the beach, and today- I say- today's my lucky day!",
+                duration = 152,
+                param = LEVEL_JRB
+            },
+            {
+                voice = 'Foghorn LTD Level Entry DDD.ogg',
+                subtitle = "Let's try to not keep me underwater for too long. I'm not a fish! I need air!",
+                duration = 133,
+                param = LEVEL_DDD
+            },
+            {
+                voice = 'Foghorn LTD Level Entry Bowser.ogg',
+                subtitle = "Time to show them- I say- show them what we're made of!",
+                duration = 79,
+                param = { LEVEL_BITDW, LEVEL_BITFS, LEVEL_BITS }
+            },
+            {
+                voice = 'Foghorn LTD Level Entry.ogg',
+                subtitle = "Try not to trip on your own words! Let's get going!",
+                duration = 96
+            }
+        },
+        [LTD_AREA_ENTRY] = {
+            {
+                voice = 'Foghorn LTD Area Entry LLL Volcano.ogg',
+                subtitle = "Something smells like fried chicken... oh boy...",
+                duration = 100,
+                param = { lvl = LEVEL_LLL, area = 2 }
+            }
+        },
+        [LTD_GAME_OVER] = {
+            {
+                voice = 'Foghorn LTD Game Over.ogg',
+                subtitle = "If I failed just now, I hope to be struck by- uh, let's put that another way...",
+                duration = 158
+            }
+        },
+        [LTD_TOUCHED_NON_INTERACTABLE_OBJ] = {
+            {
+                voice = 'Foghorn LTD Interact 1-Up.ogg',
+                subtitle = "Now that- I say- that's a breath of fresh air!",
+                duration = 91,
+                param = NON_INT_OBJ_1_UP,
+                maxCooldown = 1800
+            },
+            {
+                voice = 'Foghorn LTD Interact Switch.ogg',
+                subtitle = "Let's see that egghead boy genius pull THAT off!",
+                duration = 92,
+                param = NON_INT_PURPLE_SWITCH,
+                maxCooldown = 1800
+            }
+        },
+        [LTD_START_BOSS_FIGHT] = {
+            {
+                voice = 'Foghorn LTD Boss Start Bowser.ogg',
+                subtitle = "Course you know this means war.",
+                duration = 59,
+                param = id_bhvBowser
+            },
+            {
+                voice = 'Foghorn LTD Boss Start.ogg',
+                subtitle = "Ahhhhh, shut up!",
+                duration = 72,
+                param = function (_, bhvId)
+                    return bhvId ~= id_bhvBowser
+                end
+            }
+        },
+        [LTD_DEFEAT_BOSS] = {
+            {
+                voice = 'Foghorn LTD Defeat Boss.ogg',
+                subtitle = "They don't make boss fights like they used to! Heheheh!",
+                duration = 104
+            }
+        },
+        [LTD_ON_EXIT_DIALOG] = {
+            {
+                voice = 'Foghorn LTD Exit Dialog Key.ogg',
+                subtitle = "I almost- I say- I almost hated to do that, but the boy had it coming!",
+                duration = 147,
+                param = 1
+            },
+            {
+                voice = 'Foghorn LTD Exit Dialog No Cap.ogg',
+                subtitle = "Now, what in the name of Jesse James do you suppose happened back there?",
+                duration = 120,
+                param = 2
+            },
+            {
+                voice = 'Foghorn LTD Exit Dialog Star.ogg',
+                subtitle = "I guess I'm the star now! Almost had a gad there! Joke that is.",
+                duration = 159,
+                param = 3
+            },
+        },
+        [LTD_LOST_CAP] = {
+            {
+                voice = 'Foghorn LTD Lost Cap Blown.ogg',
+                subtitle = "You know- I say- you just know I'm gonna do something about this.",
+                duration = 94,
+                param = 1
+            },
+            {
+                voice = 'Foghorn LTD Lost Cap Enemy.ogg',
+                subtitle = "Boy's got more nerve than a bum tooth!",
+                duration = 79,
+                param = { 2, 3 },
+                maxCooldown = 1800
+            }
+        },
+        [LTD_CONTINUOUS_CHECK] = {
+            {
+                voice = 'Foghorn LTD Check Poison Damage.ogg',
+                subtitle = "There's something kinda yeeeeee about that there smell.",
+                duration = 101,
+                param = CONT_CHECK_POISON_DMG,
+                maxCooldown = 5400
+            },
+            {
+                voice = 'Foghorn LTD Check Low HP.ogg',
+                subtitle = "I'm feeling mighty low...",
+                duration = 62,
+                param = CONT_CHECK_LOW_HP,
+                maxCooldown = 5400
+            },
+            {
+                voice = 'Foghorn LTD Check Big Fall.ogg',
+                subtitle = "Wings, don't fail me now! Oh boy...",
+                duration = 84,
+                param = CONT_CHECK_BIG_FALL,
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Foghorn LTD Check Quicksand.ogg',
+                subtitle = "What's taking so long, now? I gotta get out of this quicksand! Kid doesn't listen to a word I say...",
+                duration = 177,
+                param = CONT_CHECK_IN_QUICKSAND,
+                maxCooldown = 5400
+            },
+            {
+                voice = 'Foghorn LTD Check Idle.ogg',
+                subtitle = "We can't just stand around here! It's like beating a dead horse, kid's got no get-up-and-go.",
+                duration = 172,
+                param = CONT_CHECK_IDLE,
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Foghorn LTD Check Generic 1.ogg',
+                subtitle = "*Hums -Camptown Races-*",
+                duration = 213,
+                param = CONT_CHECK_GENERIC,
+                maxCooldown = 5400
+            },
+            {
+                voice = 'Foghorn LTD Check Generic 2.ogg',
+                subtitle = "This is the way we play the game, so early in the morning!",
+                duration = 107,
+                param = CONT_CHECK_GENERIC,
+                maxCooldown = 5400
+            },
+            {
+                voice = 'Foghorn LTD Check Generic 3.ogg',
+                subtitle = "Pay attention when I'm talking to you! I ain't just talking to hear my head roar!",
+                duration = 122,
+                param = CONT_CHECK_GENERIC,
+                maxCooldown = 5400
+            },
+            {
+                voice = 'Foghorn LTD Check Generic 4.ogg',
+                subtitle = "Now, listen, I ain't a chicken! You see that scary turtle with them there horns? THAT'S a chicken!",
+                duration = 172,
+                param = CONT_CHECK_GENERIC,
+                maxCooldown = 5400
+            },
+            {
+                voice = 'Foghorn LTD Check Generic 5.ogg',
+                subtitle = "That princess reminds me of the highway between Fort Worth and Dallas: no curves.",
+                duration = 148,
+                param = CONT_CHECK_GENERIC,
+                maxCooldown = 5400
+            }
+        },
+        [LTD_BEFORE_MARIO_ACTION] = {
+            {
+                voice = 'Foghorn LTD Before Burning.ogg',
+                subtitle = 'Did you order original recipe or extra crispy?',
+                duration = 96,
+                param = { specificType = BEFORE_ACT_BURN },
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Foghorn LTD Before Shocked.ogg',
+                subtitle = "Shocking! That's a joke, kid! Not one of my better ones, but a joke nonetheless!",
+                duration = 153,
+                param = { specificType = BEFORE_ACT_SHOCK },
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Foghorn LTD Before Door BBH Merry-Go-Round.ogg',
+                subtitle = "This ain't no time for a kiddie ride! We have things to do!",
+                duration = 99,
+                param = {
+                    specificType = BEFORE_ACT_OPEN_DOOR,
+                    lvl = LEVEL_BBH,
+                    area = 1,
+                    checkFunc = function (_, p2)
+                        return p2.doorNum == 2 or p2.doorNum == 3
+                    end
+                },
+                maxCooldown = -1
+            },
+            {
+                voice = 'Foghorn LTD Before Revived.ogg',
+                subtitle = "You know, this could be the start of a beautiful friendship!",
+                duration = 94,
+                param = { specificType = BEFORE_ACT_REVIVED }
+            }
+        },
+        [LTD_ON_MARIO_ACTION] = {
+            {
+                voice = 'Foghorn LTD Action Emerge From Pipe THI.ogg',
+                subtitle = "I better not look back in that there pipe. I just might be in there.",
+                duration = 141,
+                param = function (_, act)
+                    return nps[0].currLevelNum == LEVEL_THI and act == ACT_EMERGE_FROM_PIPE
+                end,
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Foghorn LTD Action Pickup Penguin.ogg',
+                subtitle = "What's all the whoopin' and hollerin about, boy? I'm only taking you back to your mother!",
+                duration = 128,
+                param = function (_, act)
+                    if act == ACT_PICKING_UP or act == ACT_DIVE_PICKING_UP then
+                        local o = states[0].usedObj
+                        return obj_has_behavior_id(o, id_bhvSmallPenguin) ~= 0 or obj_has_behavior_id(o, id_bhvPenguinBaby) ~= 0
+                    end
+                end,
+                maxCooldown = 5400
+            },
+            {
+                voice = 'Foghorn LTD Action Shivering.ogg',
+                subtitle = "Now, who- I say- who turned up the AC?",
+                duration = 83,
+                param = ACT_SHIVERING,
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Foghorn LTD Action Squished.ogg',
+                subtitle = "It's a good- I say- a good thing I always carry a spare set of feathers.",
+                duration = 129,
+                param = ACT_SQUISHED,
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Foghorn LTD Action Tornado Twirling.ogg',
+                subtitle = "I'm feeling more mixed up than a feather in a whirlwind!",
+                duration = 92,
+                param = ACT_TORNADO_TWIRLING,
+                maxCooldown = 1800
+            }
+        },
+        [LTD_ON_INTERACT] = {
+            {
+                voice = 'Foghorn LTD Interact Red Coin.ogg',
+                subtitle = "I'm seeing red, to coin a phrase! Red! Coin! That's a joke, feel free to laugh.",
+                duration = 181,
+                param = { intType = INTERACT_COIN, bhvId = id_bhvRedCoin },
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Foghorn LTD Interact Attacked By Enemy.ogg',
+                subtitle = "Who's responsible for this unwarranted attack on my person?!",
+                duration = 104,
+                param = { intSpecific = INT_SPECIFIC_NORMAL, intValue = INT_STATUS_ATTACKED_MARIO },
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Foghorn LTD Interact Attacked By Boo.ogg',
+                subtitle = "Scared? Who, me? Course I'm not scared!",
+                duration = 103,
+                param = { intSpecific = INT_SPECIFIC_BOO, intValue = INT_STATUS_ATTACKED_MARIO },
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Foghorn LTD Interact Attacked Enemy.ogg',
+                subtitle = "Adios, you funny looking stinker!",
+                duration = 67,
+                param = { intValue = INT_STATUS_WAS_ATTACKED },
+                maxCooldown = 5400
+            },
+            {
+                voice = 'Foghorn LTD Interact Normal Cap.ogg',
+                subtitle = "Reunited and it feels so- I say- it feels so good!",
+                duration = 118,
+                param = { intSpecific = INT_SPECIFIC_CAP, intValue = MARIO_NORMAL_CAP }
+            },
+            {
+                voice = 'Foghorn LTD Interact Wing Cap.ogg',
+                subtitle = "Well, what do we got here? I can fly!",
+                duration = 100,
+                param = { intSpecific = INT_SPECIFIC_CAP, intValue = MARIO_WING_CAP }
+            },
+            {
+                voice = 'Foghorn LTD Interact Metal Cap.ogg',
+                subtitle = "Did I get- I say- did I get heavier? I gotta lay off the chicken feed...",
+                duration = 154,
+                param = { intSpecific = INT_SPECIFIC_CAP, intValue = MARIO_METAL_CAP }
+            },
+            {
+                voice = 'Foghorn LTD Interact Vanish Cap.ogg',
+                subtitle = "I plum vanished! Ain't nobody gonna catch me now!",
+                duration = 110,
+                param = { intSpecific = INT_SPECIFIC_CAP, intValue = MARIO_VANISH_CAP }
+            }
+        },
+        [LTD_ON_PVP_ATTACK] = {
+            {
+                voice = 'Foghorn LTD Pvp Was Attacked.ogg',
+                subtitle = "That was lower than a snake full of buckshot.",
+                duration = 82,
                 param = { wasAttacked = true },
                 maxCooldown = 1800
             }
