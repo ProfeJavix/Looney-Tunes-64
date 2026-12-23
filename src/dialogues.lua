@@ -84,7 +84,7 @@ LTD_GAME_OVER = addLTDTriggerData({
 
 local NON_INT_OBJ_WLD = 1
 local NON_INT_OBJ_1_UP = 2
-local NON_INT_PURPLE_SWITCH = 3
+local NON_INT_SWITCH = 3
 
 LTD_TOUCHED_NON_INTERACTABLE_OBJ = addLTDTriggerData({
     hook = HOOK_MARIO_UPDATE,
@@ -116,7 +116,7 @@ LTD_TOUCHED_NON_INTERACTABLE_OBJ = addLTDTriggerData({
                     obj_check_if_collided_with_object(o, m.marioObj) ~= 0
                 end
             },
-            [NON_INT_PURPLE_SWITCH] = {
+            [NON_INT_SWITCH] = {
                 bhvIds = {
                     id_bhvFloorSwitchHardcodedModel,
                     id_bhvFloorSwitchGrills,
@@ -125,11 +125,12 @@ LTD_TOUCHED_NON_INTERACTABLE_OBJ = addLTDTriggerData({
                     id_bhvBlueCoinSwitch
                 },
                 checkFunc = function (o)
-                    if m.marioObj.platform == o then
+                    if m.marioObj.platform == o or (m.floor and m.floor.object == o) then
+
                         if obj_has_behavior_id(o, id_bhvCapSwitch) ~= 0 then
                             return o.oAction == 2 and o.oTimer < 5
-                        elseif obj_has_behavior_id(o, id_bhvBlueCoinSwitch) then
-                            return o.oAction == 0 and obj_is_mario_ground_pounding_platform(m, o) ~= 0
+                        elseif obj_has_behavior_id(o, id_bhvBlueCoinSwitch) ~= 0 then
+                            return o.oAction == 1 and obj_is_mario_ground_pounding_platform(m, o) ~= 0
                         else
                             return o.oAction == 1
                         end
@@ -346,8 +347,8 @@ LTD_CONTINUOUS_CHECK = addLTDTriggerData({
             param = CONT_CHECK_IDLE
             isLowPriority = true
         elseif not isActPrevented(m.action) and LTD_CUR_DIALOGUES[0].lowPriorityDialogueCooldown == 0 and
-        m.action & ACT_FLAG_STATIONARY == 0 and m.action ~= ACT_BUBBLED and
-        get_network_area_timer() % 30 == 0 and math.random() < 0.05 then
+        m.action & ACT_FLAG_STATIONARY == 0 and m.action ~= ACT_BUBBLED and math.random() < 0.05 and
+        get_network_area_timer() > 1800 and get_network_area_timer() % 30 == 0 then
             param = CONT_CHECK_GENERIC
             isLowPriority = true
         end
@@ -518,6 +519,377 @@ local function addLTDialogueData(data)
 end
 
 addLTDialogueData({
+    ct = CT_DAFFY,
+    charName = '\\#000000\\Daffy',
+    dialogues = {
+        [LTD_LEVEL_ENTRY] = {
+            {
+                voice = 'Daffy LTD Level Entry BOB.ogg',
+                subtitle = "Make way, big bomb guy! There's a new hero in town, and I'm-a coming for that crown! Woohoo!",
+                duration = 197,
+                param = function (_, level)
+                    return level == LEVEL_BOB and nps[0].currActNum == 1
+                end
+            },
+            {
+                voice = 'Daffy LTD Level Entry LLL.ogg',
+                subtitle = "This heat is nothing! I've got a time share in Palm Springs!",
+                duration = 118,
+                param = LEVEL_LLL
+            },
+            {
+                voice = 'Daffy LTD Level Entry RR.ogg',
+                subtitle = "This place is all kinds of screwy! I LOVE IT!",
+                duration = 97,
+                param = LEVEL_RR
+            },
+            {
+                voice = 'Daffy LTD Level Entry Bowser.ogg',
+                subtitle = "I'm not afraid of monsters! I'm only afraid of hunters and personal intimacy.",
+                duration = 144,
+                param = { LEVEL_BITDW, LEVEL_BITFS, LEVEL_BITS }
+            },
+            {
+                voice = 'Daffy LTD Level Entry.ogg',
+                subtitle = "Alright, this game ain't gonna play itself!",
+                duration = 78
+            }
+        },
+        [LTD_AREA_ENTRY] = {
+            {
+                voice = 'Daffy LTD Area Entry SSL Pyramid.ogg',
+                subtitle = "There's gotta be some sort of treasure in here, and it's gonna be mine! All MINE!",
+                duration = 150,
+                param = { lvl = LEVEL_SSL, area = 2 }
+            },
+        },
+        [LTD_CHECK_SPOT] = {
+            {
+                voice = 'Daffy LTD Spot TTC Giant Clock.ogg',
+                subtitle = "Cross 'self-guided tour of Big Ben' off my bucket list!",
+                duration = 102,
+                param = {
+                    lvl = LEVEL_TTC,
+                    area = 1,
+                    checkFunc = function (_, p2)
+                        return p2.pos.y > -2500
+                    end
+                }
+            }
+        },
+        [LTD_GAME_OVER] = {
+            {
+                voice = 'Daffy LTD Game Over.ogg',
+                subtitle = "Yes, I lost. Haha. Very funny. It is too laugh.",
+                duration = 142
+            }
+        },
+        [LTD_TOUCHED_NON_INTERACTABLE_OBJ] = {
+            {
+                voice = 'Daffy LTD Interact Water Level Diamond.ogg',
+                subtitle = "TURN OFF THE WATER!! Or don't, I just felt the need to yell something.",
+                param = NON_INT_OBJ_WLD,
+                duration = 124
+            },
+            {
+                voice = 'Daffy LTD Interact 1-Up.ogg',
+                subtitle = "Gotta have life insurance, ya know?",
+                duration = 60,
+                param = NON_INT_OBJ_1_UP,
+                maxCooldown = 1800
+            },
+            {
+                voice = 'Daffy LTD Interact Switch.ogg',
+                subtitle = "That did SOMETHING, I'm just not sure what.",
+                duration = 100,
+                param = NON_INT_SWITCH,
+                maxCooldown = 1800
+            }
+        },
+        [LTD_START_BOSS_FIGHT] = {
+            {
+                voice = 'Daffy LTD Boss Start Bowser.ogg',
+                subtitle = "Alright, big fella! The jig is up!",
+                duration = 92,
+                param = id_bhvBowser
+            },
+            {
+                voice = 'Daffy LTD Boss Start.ogg',
+                subtitle = "This looks like a job for... ME! Woohoo!",
+                duration = 119,
+                param = function (_, bhvId)
+                    return bhvId ~= id_bhvBowser
+                end
+            }
+        },
+        [LTD_DEFEAT_BOSS] = {
+            {
+                voice = 'Daffy LTD Defeat Boss.ogg',
+                subtitle = "Not so tough now, ey, big guy? Hahaha!",
+                duration = 106
+            }
+        },
+        [LTD_ON_EXIT_DIALOG] = {
+            {
+                voice = 'Daffy LTD Exit Dialog Key.ogg',
+                subtitle = "From Duck Dodgers to the Scarlet Pumpernickel, I'm always saving the day! Woohoo!",
+                duration = 167,
+                param = 1
+            },
+            {
+                voice = 'Daffy LTD Exit Dialog No Cap.ogg',
+                subtitle = "Something's missing here, I just can't put my finger on it...",
+                duration = 106,
+                param = 2
+            },
+            {
+                voice = 'Daffy LTD Exit Dialog Star.ogg',
+                subtitle = "It is only fitting that I should be the hero of this game!",
+                duration = 99,
+                param = 3
+            },
+        },
+        [LTD_LOST_CAP] = {
+            {
+                voice = 'Daffy LTD Lost Cap Blown.ogg',
+                subtitle = "I'm concerned at how easily this thing comes off...",
+                duration = 81,
+                param = 1
+            },
+            {
+                voice = 'Daffy LTD Lost Cap Enemy.ogg',
+                subtitle = "OH NO YOU DON'T! THAT'S MINE!",
+                duration = 79,
+                param = { 2, 3 },
+                maxCooldown = 1800
+            }
+        },
+        [LTD_CONTINUOUS_CHECK] = {
+            {
+                voice = 'Daffy LTD Check Poison Damage.ogg',
+                subtitle = "This stinks worse than that rabbit's quips! P.U.",
+                duration = 112,
+                param = CONT_CHECK_POISON_DMG,
+                maxCooldown = 5400
+            },
+            {
+                voice = 'Daffy LTD Check Low HP.ogg',
+                subtitle = "Can't... go... on... okay, maybe I can go on a little.",
+                duration = 138,
+                param = CONT_CHECK_LOW_HP,
+                maxCooldown = 5400
+            },
+            {
+                voice = 'Daffy LTD Check Big Fall.ogg',
+                subtitle = "This wouldn't be happening if I learned to fly! Ahhh!",
+                duration = 119,
+                param = CONT_CHECK_BIG_FALL,
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Daffy LTD Check Quicksand.ogg',
+                subtitle = "HELP!! I'm too young to sink!",
+                duration = 81,
+                param = CONT_CHECK_IN_QUICKSAND,
+                maxCooldown = 5400
+            },
+            {
+                voice = 'Daffy LTD Check Idle.ogg',
+                subtitle = "Did you know that eating random mushrooms is actually dangerous in real life? I looked it up while waiting for you to do something...",
+                duration = 202,
+                param = CONT_CHECK_IDLE,
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Daffy LTD Check Generic 1.ogg',
+                subtitle = "*Hums -Hungarian Rhapsody-*",
+                duration = 108,
+                param = CONT_CHECK_GENERIC,
+                maxCooldown = 5400
+            },
+            {
+                voice = 'Daffy LTD Check Generic 2.ogg',
+                subtitle = "Psst! Whoever's in charge here, how did I end up on THIS set?",
+                duration = 138,
+                param = CONT_CHECK_GENERIC,
+                maxCooldown = 5400
+            },
+            {
+                voice = 'Daffy LTD Check Generic 3.ogg',
+                subtitle = "Sure, I'm a coward, but I'm a greedy little coward!",
+                duration = 102,
+                param = CONT_CHECK_GENERIC,
+                maxCooldown = 5400
+            },
+            {
+                voice = 'Daffy LTD Check Generic 4.ogg',
+                subtitle = "I may seem awfully unsporting, but hey I gotta have some fun! Woohoo!",
+                duration = 146,
+                param = CONT_CHECK_GENERIC,
+                maxCooldown = 5400
+            },
+            {
+                voice = 'Daffy LTD Check Generic 5.ogg',
+                subtitle = "What's Errol Flynn got that I haven't? Don't answer that...",
+                duration = 105,
+                param = CONT_CHECK_GENERIC,
+                maxCooldown = 5400
+            }
+        },
+        [LTD_BEFORE_MARIO_ACTION] = {
+            {
+                voice = 'Daffy LTD Before Burning.ogg',
+                subtitle = 'Someone seems to love the smell of burnt feathers.',
+                duration = 97,
+                param = { specificType = BEFORE_ACT_BURN },
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Daffy LTD Before Shocked.ogg',
+                subtitle = 'Fitting this should happen to someone with my electric personality, haha! Ow...',
+                duration = 135,
+                param = { specificType = BEFORE_ACT_SHOCK },
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Daffy LTD Before Door BBH Merry-Go-Round.ogg',
+                subtitle = "The Merry-Go-Round Broke Down! Er, sorry, just a song that came to mind.",
+                duration = 147,
+                param = {
+                    specificType = BEFORE_ACT_OPEN_DOOR,
+                    lvl = LEVEL_BBH,
+                    area = 1,
+                    checkFunc = function (_, p2)
+                        return p2.doorNum == 2 or p2.doorNum == 3
+                    end
+                },
+                maxCooldown = -1
+            },
+            {
+                voice = 'Daffy LTD Before Revived.ogg',
+                subtitle = "That's more like it! Put 'er there, pal!",
+                duration = 77,
+                param = { specificType = BEFORE_ACT_REVIVED }
+            }
+        },
+        [LTD_ON_MARIO_ACTION] = {
+            {
+                voice = 'Daffy LTD Action Emerge From Pipe THI.ogg',
+                subtitle = "I'm ready for my close-up!",
+                duration = 45,
+                param = function (_, act)
+                    return nps[0].currLevelNum == LEVEL_THI and act == ACT_EMERGE_FROM_PIPE
+                end,
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Daffy LTD Action Pickup Penguin.ogg',
+                subtitle = "Birds of a feather gotta flock together, am I right?",
+                duration = 92,
+                param = function (_, act)
+                    if act == ACT_PICKING_UP or act == ACT_DIVE_PICKING_UP then
+                        local o = states[0].usedObj
+                        return obj_has_behavior_id(o, id_bhvSmallPenguin) ~= 0 or obj_has_behavior_id(o, id_bhvPenguinBaby) ~= 0
+                    end
+                end,
+                maxCooldown = 5400
+            },
+            {
+                voice = 'Daffy LTD Action Shivering.ogg',
+                subtitle = "If you wanted a frozen duck, go to your local supermarket, bub!",
+                duration = 123,
+                param = ACT_SHIVERING,
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Daffy LTD Action Squished.ogg',
+                subtitle = "I can't stand pain... it hurts me.",
+                duration = 81,
+                param = ACT_SQUISHED,
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Daffy LTD Action Tornado Twirling.ogg',
+                subtitle = "What do ya say we go for a little spin? Woohoo! Woohoo! Woohoo!",
+                duration = 97,
+                param = ACT_TORNADO_TWIRLING,
+                maxCooldown = 1800
+            },
+            {
+                voice = 'Daffy LTD Action Thrown.ogg',
+                subtitle = "Now that's just plain rude!",
+                duration = 63,
+                param = { ACT_THROWN_BACKWARD, ACT_THROWN_FORWARD },
+                maxCooldown = 1800
+            }
+        },
+        [LTD_ON_INTERACT] = {
+            {
+                voice = 'Daffy LTD Interact Red Coin.ogg',
+                subtitle = "I'm in the money!",
+                duration = 44,
+                param = { intType = INTERACT_COIN, bhvId = id_bhvRedCoin },
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Daffy LTD Interact Attacked By Enemy.ogg',
+                subtitle = "Sir... you're hurting me.",
+                duration = 51,
+                param = { intSpecific = INT_SPECIFIC_NORMAL, intValue = INT_STATUS_ATTACKED_MARIO },
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Daffy LTD Interact Attacked By Boo.ogg',
+                subtitle = "Ghosts are real?! Mother...",
+                duration = 62,
+                param = { intSpecific = INT_SPECIFIC_BOO, intValue = INT_STATUS_ATTACKED_MARIO },
+                maxCooldown = 3600
+            },
+            {
+                voice = 'Daffy LTD Interact Attacked Enemy.ogg',
+                subtitle = "Survival of the fittest, and besides, it's fun! Woohoo!",
+                duration = 119,
+                param = { intValue = INT_STATUS_WAS_ATTACKED },
+                maxCooldown = 5400
+            },
+            {
+                voice = 'Daffy LTD Interact Normal Cap.ogg',
+                subtitle = "Let us never part ways again!",
+                duration = 57,
+                param = { intSpecific = INT_SPECIFIC_CAP, intValue = MARIO_NORMAL_CAP }
+            },
+            {
+                voice = 'Daffy LTD Interact Wing Cap.ogg',
+                subtitle = "Now THIS is how I was meant to travel! Woohoo! Woohoo!",
+                duration = 102,
+                param = { intSpecific = INT_SPECIFIC_CAP, intValue = MARIO_WING_CAP }
+            },
+            {
+                voice = 'Daffy LTD Interact Metal Cap.ogg',
+                subtitle = "Those hunters won't know what hit them! Mwahahaha!",
+                duration = 93,
+                param = { intSpecific = INT_SPECIFIC_CAP, intValue = MARIO_METAL_CAP }
+            },
+            {
+                voice = 'Daffy LTD Interact Vanish Cap.ogg',
+                subtitle = "Ah, the old disappearing act! This'll knock 'em dead!",
+                duration = 104,
+                param = { intSpecific = INT_SPECIFIC_CAP, intValue = MARIO_VANISH_CAP }
+            }
+        },
+        [LTD_ON_PVP_ATTACK] = {
+            {
+                voice = 'Daffy LTD Pvp Was Attacked.ogg',
+                subtitle = "Et tu, brute?",
+                duration = 50,
+                param = { wasAttacked = true },
+                maxCooldown = 1800
+            }
+        }
+    }
+})
+
+addLTDialogueData({
     ct = CT_PORKY,
     charName = '\\#feafa7\\Porky',
     dialogues = {
@@ -595,7 +967,7 @@ addLTDialogueData({
         },
         [LTD_TOUCHED_NON_INTERACTABLE_OBJ] = {
             {
-                voice = 'Porky LTD Touched Water Level Diamond.ogg',
+                voice = 'Porky LTD Interact Water Level Diamond.ogg',
                 subtitle = "So I moved the water level, no need to make a big fuss!",
                 param = NON_INT_OBJ_WLD,
                 duration = 140
@@ -611,7 +983,7 @@ addLTDialogueData({
                 voice = 'Porky LTD Interact Switch.ogg',
                 subtitle = "Gosh, I wonder what that did!",
                 duration = 76,
-                param = NON_INT_PURPLE_SWITCH,
+                param = NON_INT_SWITCH,
                 maxCooldown = 1800
             }
         },
@@ -661,7 +1033,7 @@ addLTDialogueData({
         [LTD_LOST_CAP] = {
             {
                 voice = 'Porky LTD Lost Cap Blown.ogg',
-                subtitle = "Oh dear…this is not goo-eh-g-g-eh- this is a problem.",
+                subtitle = "Oh dear... this is not goo-eh-g-g-eh- this is a problem.",
                 duration = 126,
                 param = 1
             },
@@ -988,7 +1360,7 @@ addLTDialogueData({
                 voice = 'Foghorn LTD Interact Switch.ogg',
                 subtitle = "Let's see that egghead boy genius pull THAT off!",
                 duration = 92,
-                param = NON_INT_PURPLE_SWITCH,
+                param = NON_INT_SWITCH,
                 maxCooldown = 1800
             }
         },
@@ -1030,7 +1402,7 @@ addLTDialogueData({
             },
             {
                 voice = 'Foghorn LTD Exit Dialog Star.ogg',
-                subtitle = "I guess I'm the star now! Almost had a gad there! Joke that is.",
+                subtitle = "I guess I'm the star now! Almost had a gag there! Joke that is.",
                 duration = 159,
                 param = 3
             },
