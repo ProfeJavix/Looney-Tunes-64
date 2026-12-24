@@ -153,6 +153,7 @@ define_custom_obj_fields({
     oOwner = "s32"
 })
 
+---@param node FnGraphNode|GraphNode
 function geo_switch_lt_common(node)
     local gn = cast_graph_node(node)
     local curM = geo_get_mario_state()
@@ -195,6 +196,38 @@ function geo_switch_lt_common(node)
     end
 end
 
+---@param node FnGraphNode|GraphNode
+function geo_switch_mouth(node)
+    local gn = cast_graph_node(node)
+    local m = geo_get_mario_state()
+    local curLTD = LTD_CUR_DIALOGUES[m.playerIndex]
+
+    if not curLTD or not curLTD.curDialogue then
+        gn.selectedCase = 0
+    else
+        gn.selectedCase = ternary(curLTD.isMouthOpen, 1, 0)
+    end
+end
+
+---@param node FnGraphNode|GraphNode
+function geo_rotate_mouth(node)
+    local gn = cast_graph_node(node.next)
+    local m = geo_get_mario_state()
+    local curLTD = LTD_CUR_DIALOGUES[m.playerIndex]
+
+    if not curLTD or not curLTD.curDialogue then
+        gn.rotation.z = 0
+    else
+        local t = math.min(1, curLTD.mouthTimer / 4)
+        if curLTD.isMouthOpen then
+            t = 1 - t
+        end
+
+        gn.rotation.z = math.s16(math.lerp(0, 0x1000, t))
+    end
+end
+
+---@param node FnGraphNode|GraphNode
 function geo_rotate_ears(node)
     local gn = cast_graph_node(node)
     local rot = cast_graph_node(node.next)
@@ -211,7 +244,7 @@ function geo_rotate_ears(node)
     end
 end
 
----@param node GraphNode
+---@param node FnGraphNode|GraphNode
 function geo_switch_bugs_dirt(node)
     local gn = cast_graph_node(node)
     local o = geo_get_current_object()
@@ -219,6 +252,7 @@ function geo_switch_bugs_dirt(node)
     gn.selectedCase = ternary(o.oForwardVel == 0, 0, 1)
 end
 
+---@param node FnGraphNode|GraphNode
 function geo_tornado_switch(node)
     local gn = cast_graph_node(node)
     local m = geo_get_mario_state()

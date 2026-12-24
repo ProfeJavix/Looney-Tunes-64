@@ -53,6 +53,8 @@ for i = 0, MAX_PLAYERS - 1 do
     LTD_CUR_DIALOGUES[i].curDialogue = nil
     LTD_CUR_DIALOGUES[i].playedDialogues = {}
     LTD_CUR_DIALOGUES[i].lowPriorityDialogueCooldown = 0
+    LTD_CUR_DIALOGUES[i].isMouthOpen = false
+    LTD_CUR_DIALOGUES[i].mouthTimer = 0
 end
 
 local STREAM_AS_SEQS = {
@@ -76,11 +78,18 @@ function hooks.update()
     playerTable[0].inActSelector = obj_get_first_with_behavior_id(id_bhvActSelector) ~= nil
 
     for i = 0, MAX_PLAYERS - 1 do
-        local curDialogue = LTD_CUR_DIALOGUES[i].curDialogue
+        local curLTD = LTD_CUR_DIALOGUES[i]
+        local curDialogue = curLTD.curDialogue
 
         if curDialogue then
             if curDialogue.played then
                 curDialogue.duration = curDialogue.duration - 1
+
+                curLTD.mouthTimer = curLTD.mouthTimer + 1
+                if curLTD.mouthTimer >= 4 then
+                    curLTD.mouthTimer = 0
+                    curLTD.isMouthOpen = not curLTD.isMouthOpen
+                end
             end
 
             local m = states[i]
@@ -112,7 +121,7 @@ function hooks.update()
                     if curDialogue.sample and curDialogue.sample.loaded then
                         audio_sample_destroy(curDialogue.sample)
                     end
-                    LTD_CUR_DIALOGUES[i].curDialogue = nil
+                    curLTD.curDialogue = nil
                 elseif not playerTable[i].inActSelector then
                     curDialogue.cancelDelay = curDialogue.cancelDelay + 1
                 end
@@ -122,9 +131,12 @@ function hooks.update()
             curDialogue.sample and curDialogue.sample.loaded then
                 audio_sample_destroy(curDialogue.sample)
             end
+        else
+            curLTD.isMouthOpen = false
+            curLTD.mouthTimer = 0
         end
 
-        for ltdIdx, dialogues in pairs(LTD_CUR_DIALOGUES[i].playedDialogues) do
+        for ltdIdx, dialogues in pairs(curLTD.playedDialogues) do
             local hasDialogues = false
             for dialogueIdx, cooldown in pairs(dialogues) do
                 hasDialogues = true
@@ -140,12 +152,12 @@ function hooks.update()
             end
 
             if not hasDialogues then
-                LTD_CUR_DIALOGUES[i].playedDialogues[ltdIdx] = nil
+                curLTD.playedDialogues[ltdIdx] = nil
             end
         end
 
-        if LTD_CUR_DIALOGUES[i].lowPriorityDialogueCooldown > 0 then
-            LTD_CUR_DIALOGUES[i].lowPriorityDialogueCooldown = LTD_CUR_DIALOGUES[i].lowPriorityDialogueCooldown - 1
+        if curLTD.lowPriorityDialogueCooldown > 0 then
+            curLTD.lowPriorityDialogueCooldown = curLTD.lowPriorityDialogueCooldown - 1
         end
     end
 

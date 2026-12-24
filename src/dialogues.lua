@@ -520,7 +520,7 @@ end
 
 addLTDialogueData({
     ct = CT_DAFFY,
-    charName = '\\#000000\\Daffy',
+    charName = '\\#ff6f00\\Daffy',
     dialogues = {
         [LTD_LEVEL_ENTRY] = {
             {

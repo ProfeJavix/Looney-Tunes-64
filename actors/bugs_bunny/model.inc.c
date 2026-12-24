@@ -58,6 +58,10 @@ Lights1 bugs_bunny_Dead_Eyes__SKIN__lights = gdSPDefLights1(
 	0x42, 0x42, 0x42,
 	0x8B, 0x8B, 0x8B, 0x28, 0x28, 0x28);
 
+Lights1 bugs_bunny_mouth_open__SKIN__lights = gdSPDefLights1(
+	0x7F, 0x7F, 0x7F,
+	0xFF, 0xFF, 0xFF, 0x28, 0x28, 0x28);
+
 Lights1 bugs_bunny_Gloves__GLOVES__lights = gdSPDefLights1(
 	0x7F, 0x7F, 0x7F,
 	0xFF, 0xFF, 0xFF, 0x28, 0x28, 0x28);
@@ -8582,6 +8586,138 @@ Texture bugs_bunny_wing_2_rgba16[] = {
 	
 };
 
+Texture bugs_bunny_bugs_mouth_open_rgba16[] = {
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0xaa, 0x9f, 0xaa, 0x9f, 0xaa, 0x9f, 
+	0xaa, 0x9f, 0xaa, 0x9f, 0xaa, 0x9f, 0xaa, 0x9f, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0xaa, 0x9f, 0xf4, 0xf3, 0xf4, 0xf3, 
+	0xf4, 0xf3, 0xf4, 0xf3, 0xf4, 0xf3, 0xaa, 0x9f, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0xaa, 0x9f, 0xf4, 0xf3, 
+	0xf4, 0xf3, 0xf4, 0xf3, 0xaa, 0x9f, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xaa, 0x9f, 
+	0xaa, 0x9f, 0xaa, 0x9f, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x01, 
+	0x98, 0xc5, 0x18, 0x43, 0x18, 0x43, 0x18, 0x43, 
+	0x7b, 0x59, 0x18, 0x43, 0x18, 0x43, 0x18, 0x43, 
+	0x98, 0xc5, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x01, 
+	0x00, 0x01, 0x00, 0x01, 0x70, 0x85, 0xa0, 0xc5, 
+	0xa9, 0x07, 0x28, 0x43, 0xd6, 0x73, 0xff, 0xff, 
+	0xce, 0x73, 0xff, 0xff, 0xd6, 0x73, 0x28, 0x43, 
+	0xa9, 0x07, 0xa0, 0xc5, 0x70, 0x85, 0x00, 0x01, 
+	0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 
+	0xa0, 0xc5, 0xa9, 0x07, 0xa9, 0x07, 0xa9, 0x07, 
+	0xa9, 0x07, 0x28, 0x43, 0xff, 0xff, 0xff, 0xff, 
+	0xce, 0x73, 0xff, 0xff, 0xff, 0xff, 0x28, 0x43, 
+	0xa9, 0x07, 0xa9, 0x07, 0xa9, 0x07, 0xa9, 0x07, 
+	0xa0, 0xc5, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 
+	0x98, 0xc5, 0xa9, 0x05, 0xa9, 0x07, 0xa9, 0x07, 
+	0xa9, 0x07, 0x28, 0x43, 0xff, 0xff, 0xff, 0xff, 
+	0xce, 0x73, 0xff, 0xff, 0xff, 0xff, 0x28, 0x43, 
+	0xa9, 0x07, 0xa9, 0x07, 0xa9, 0x07, 0xa9, 0x05, 
+	0x98, 0xc5, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x01, 0xa0, 0xc5, 0xa9, 0x07, 0xa9, 0x07, 
+	0xa9, 0x07, 0x30, 0x43, 0xff, 0xff, 0xff, 0xff, 
+	0xce, 0x73, 0xff, 0xff, 0xff, 0xff, 0x38, 0xc5, 
+	0xd2, 0x51, 0xd2, 0x51, 0xd2, 0x51, 0xca, 0x51, 
+	0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x01, 0x98, 0xc5, 0xa9, 0x05, 0xa9, 0x07, 
+	0xa9, 0x07, 0x30, 0x43, 0xff, 0xff, 0xff, 0xff, 
+	0xce, 0x73, 0xff, 0xff, 0xff, 0xff, 0x49, 0x09, 
+	0xfb, 0xdd, 0xfb, 0xdd, 0xfb, 0xdd, 0xe3, 0x5b, 
+	0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x01, 0x98, 0xc5, 0xa0, 0xc5, 
+	0xa9, 0x05, 0x28, 0x43, 0xff, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x41, 0x09, 
+	0xfb, 0xdd, 0xeb, 0x9b, 0xe3, 0x5b, 0x00, 0x01, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x01, 
+	0x98, 0xc5, 0xa0, 0xc5, 0x48, 0x43, 0x40, 0x43, 
+	0x40, 0x43, 0x59, 0x4b, 0x69, 0x8d, 0xeb, 0x9b, 
+	0xe3, 0x5b, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 
+	0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 
+	0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	
+};
+
 Texture bugs_bunny_grass_ci8[] = {
 	0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 
 	0x03, 0x06, 0x00, 0x08, 0x00, 0x01, 0x06, 0x01, 
@@ -10730,6 +10866,11 @@ Gfx bugs_bunny_Ears_DL_mesh_layer_1_tri_0[] = {
 	gsSP2Triangles(6, 5, 4, 0, 7, 8, 9, 0),
 	gsSP2Triangles(9, 10, 7, 0, 9, 11, 10, 0),
 	gsSP2Triangles(11, 12, 10, 0, 11, 13, 12, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
+	gsSP2Triangles(4, 3, 0, 0, 4, 5, 3, 0),
+	gsSP2Triangles(6, 5, 4, 0, 7, 8, 9, 0),
+	gsSP2Triangles(9, 10, 7, 0, 9, 11, 10, 0),
+	gsSP2Triangles(11, 12, 10, 0, 11, 13, 12, 0),
 	gsSPEndDisplayList(),
 };
 
@@ -10821,6 +10962,43 @@ Gfx bugs_bunny_Ears_DL_mesh_layer_1_tri_1[] = {
 	gsSP2Triangles(40, 44, 43, 0, 40, 41, 44, 0),
 	gsSP2Triangles(41, 45, 44, 0, 41, 42, 45, 0),
 	gsSP2Triangles(42, 43, 45, 0, 44, 45, 43, 0),
+	gsSP2Triangles(0, 1, 2, 0, 1, 3, 2, 0),
+	gsSP2Triangles(1, 4, 3, 0, 4, 5, 3, 0),
+	gsSP2Triangles(4, 6, 5, 0, 6, 7, 5, 0),
+	gsSP2Triangles(6, 8, 7, 0, 8, 9, 7, 0),
+	gsSP2Triangles(8, 10, 9, 0, 10, 11, 9, 0),
+	gsSP2Triangles(10, 12, 11, 0, 12, 13, 11, 0),
+	gsSP2Triangles(12, 0, 13, 0, 0, 2, 13, 0),
+	gsSP2Triangles(13, 2, 14, 0, 2, 3, 14, 0),
+	gsSP2Triangles(14, 3, 15, 0, 3, 5, 15, 0),
+	gsSP2Triangles(15, 5, 16, 0, 16, 5, 17, 0),
+	gsSP2Triangles(5, 18, 17, 0, 5, 7, 18, 0),
+	gsSP2Triangles(7, 19, 18, 0, 7, 16, 19, 0),
+	gsSP2Triangles(7, 15, 16, 0, 9, 15, 7, 0),
+	gsSP2Triangles(9, 14, 15, 0, 11, 14, 9, 0),
+	gsSP2Triangles(13, 14, 11, 0, 16, 17, 19, 0),
+	gsSP2Triangles(19, 17, 20, 0, 17, 21, 20, 0),
+	gsSP2Triangles(17, 18, 21, 0, 18, 22, 21, 0),
+	gsSP2Triangles(18, 19, 22, 0, 19, 20, 22, 0),
+	gsSP2Triangles(20, 21, 22, 0, 23, 24, 25, 0),
+	gsSP2Triangles(24, 26, 25, 0, 24, 27, 26, 0),
+	gsSP2Triangles(27, 28, 26, 0, 27, 29, 28, 0),
+	gsSP2Triangles(29, 30, 28, 0, 29, 31, 30, 0),
+	gsSP2Triangles(31, 32, 30, 0, 31, 33, 32, 0),
+	gsSP2Triangles(33, 34, 32, 0, 33, 35, 34, 0),
+	gsSP2Triangles(35, 36, 34, 0, 35, 23, 36, 0),
+	gsSP2Triangles(23, 25, 36, 0, 25, 37, 36, 0),
+	gsSP2Triangles(38, 37, 25, 0, 26, 38, 25, 0),
+	gsSP2Triangles(39, 38, 26, 0, 39, 26, 40, 0),
+	gsSP2Triangles(26, 41, 40, 0, 26, 28, 41, 0),
+	gsSP2Triangles(28, 42, 41, 0, 28, 39, 42, 0),
+	gsSP2Triangles(39, 28, 38, 0, 38, 28, 30, 0),
+	gsSP2Triangles(38, 30, 37, 0, 37, 30, 32, 0),
+	gsSP2Triangles(37, 32, 34, 0, 36, 37, 34, 0),
+	gsSP2Triangles(39, 40, 42, 0, 42, 40, 43, 0),
+	gsSP2Triangles(40, 44, 43, 0, 40, 41, 44, 0),
+	gsSP2Triangles(41, 45, 44, 0, 41, 42, 45, 0),
+	gsSP2Triangles(42, 43, 45, 0, 44, 45, 43, 0),
 	gsSPEndDisplayList(),
 };
 
@@ -10842,6 +11020,13 @@ Vtx bugs_bunny_Head_DL_mesh_layer_1_vtx_0[13] = {
 
 Gfx bugs_bunny_Head_DL_mesh_layer_1_tri_0[] = {
 	gsSPVertex(bugs_bunny_Head_DL_mesh_layer_1_vtx_0 + 0, 13, 0),
+	gsSP2Triangles(0, 1, 2, 0, 2, 1, 3, 0),
+	gsSP2Triangles(3, 1, 4, 0, 5, 3, 4, 0),
+	gsSP2Triangles(3, 5, 6, 0, 7, 3, 6, 0),
+	gsSP2Triangles(7, 8, 3, 0, 7, 9, 8, 0),
+	gsSP2Triangles(8, 9, 10, 0, 2, 8, 10, 0),
+	gsSP2Triangles(2, 10, 11, 0, 12, 2, 11, 0),
+	gsSP2Triangles(2, 12, 0, 0, 8, 2, 3, 0),
 	gsSP2Triangles(0, 1, 2, 0, 2, 1, 3, 0),
 	gsSP2Triangles(3, 1, 4, 0, 5, 3, 4, 0),
 	gsSP2Triangles(3, 5, 6, 0, 7, 3, 6, 0),
@@ -10871,6 +11056,14 @@ Vtx bugs_bunny_Head_DL_mesh_layer_1_vtx_1[14] = {
 
 Gfx bugs_bunny_Head_DL_mesh_layer_1_tri_1[] = {
 	gsSPVertex(bugs_bunny_Head_DL_mesh_layer_1_vtx_1 + 0, 14, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
+	gsSP2Triangles(4, 3, 0, 0, 3, 4, 5, 0),
+	gsSP2Triangles(5, 4, 6, 0, 6, 7, 5, 0),
+	gsSP2Triangles(3, 5, 7, 0, 7, 1, 3, 0),
+	gsSP2Triangles(2, 1, 8, 0, 9, 8, 1, 0),
+	gsSP2Triangles(1, 10, 9, 0, 10, 11, 9, 0),
+	gsSP2Triangles(11, 10, 12, 0, 13, 11, 12, 0),
+	gsSP2Triangles(11, 13, 9, 0, 8, 9, 13, 0),
 	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
 	gsSP2Triangles(4, 3, 0, 0, 3, 4, 5, 0),
 	gsSP2Triangles(5, 4, 6, 0, 6, 7, 5, 0),
@@ -10911,7 +11104,16 @@ Gfx bugs_bunny_Head_DL_mesh_layer_1_tri_2[] = {
 	gsSP2Triangles(14, 12, 13, 0, 13, 2, 14, 0),
 	gsSP2Triangles(11, 14, 2, 0, 11, 2, 1, 0),
 	gsSP2Triangles(1, 8, 11, 0, 1, 4, 8, 0),
-	gsSP1Triangle(12, 14, 11, 0),
+	gsSP2Triangles(12, 14, 11, 0, 0, 1, 2, 0),
+	gsSP2Triangles(3, 1, 0, 0, 3, 4, 1, 0),
+	gsSP2Triangles(4, 3, 5, 0, 4, 5, 6, 0),
+	gsSP2Triangles(4, 6, 7, 0, 7, 8, 4, 0),
+	gsSP2Triangles(9, 8, 7, 0, 10, 8, 9, 0),
+	gsSP2Triangles(10, 11, 8, 0, 10, 12, 11, 0),
+	gsSP2Triangles(13, 12, 10, 0, 14, 12, 13, 0),
+	gsSP2Triangles(13, 2, 14, 0, 11, 14, 2, 0),
+	gsSP2Triangles(11, 2, 1, 0, 1, 8, 11, 0),
+	gsSP2Triangles(1, 4, 8, 0, 12, 14, 11, 0),
 	gsSPEndDisplayList(),
 };
 
@@ -10932,7 +11134,10 @@ Gfx bugs_bunny_Head_DL_mesh_layer_1_tri_3[] = {
 	gsSP2Triangles(0, 1, 2, 0, 2, 1, 3, 0),
 	gsSP2Triangles(3, 1, 4, 0, 1, 5, 4, 0),
 	gsSP2Triangles(5, 6, 4, 0, 6, 5, 7, 0),
-	gsSP1Triangle(5, 8, 7, 0),
+	gsSP2Triangles(5, 8, 7, 0, 0, 1, 2, 0),
+	gsSP2Triangles(2, 1, 3, 0, 3, 1, 4, 0),
+	gsSP2Triangles(1, 5, 4, 0, 5, 6, 4, 0),
+	gsSP2Triangles(6, 5, 7, 0, 5, 8, 7, 0),
 	gsSPEndDisplayList(),
 };
 
@@ -10953,6 +11158,8 @@ Vtx bugs_bunny_Head_DL_mesh_layer_4_vtx_0[12] = {
 
 Gfx bugs_bunny_Head_DL_mesh_layer_4_tri_0[] = {
 	gsSPVertex(bugs_bunny_Head_DL_mesh_layer_4_vtx_0 + 0, 12, 0),
+	gsSP2Triangles(0, 1, 2, 0, 3, 4, 5, 0),
+	gsSP2Triangles(6, 7, 8, 0, 9, 10, 11, 0),
 	gsSP2Triangles(0, 1, 2, 0, 3, 4, 5, 0),
 	gsSP2Triangles(6, 7, 8, 0, 9, 10, 11, 0),
 	gsSPEndDisplayList(),
@@ -11181,6 +11388,7 @@ Vtx bugs_bunny_Left_Wing_DL_mesh_layer_4_vtx_0[4] = {
 Gfx bugs_bunny_Left_Wing_DL_mesh_layer_4_tri_0[] = {
 	gsSPVertex(bugs_bunny_Left_Wing_DL_mesh_layer_4_vtx_0 + 0, 4, 0),
 	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
 	gsSPEndDisplayList(),
 };
 
@@ -11193,6 +11401,7 @@ Vtx bugs_bunny_Left_Wing_DL_mesh_layer_4_vtx_1[4] = {
 
 Gfx bugs_bunny_Left_Wing_DL_mesh_layer_4_tri_1[] = {
 	gsSPVertex(bugs_bunny_Left_Wing_DL_mesh_layer_4_vtx_1 + 0, 4, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
 	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
 	gsSPEndDisplayList(),
 };
@@ -11207,6 +11416,7 @@ Vtx bugs_bunny_Right_Wing_DL_mesh_layer_4_vtx_0[4] = {
 Gfx bugs_bunny_Right_Wing_DL_mesh_layer_4_tri_0[] = {
 	gsSPVertex(bugs_bunny_Right_Wing_DL_mesh_layer_4_vtx_0 + 0, 4, 0),
 	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
 	gsSPEndDisplayList(),
 };
 
@@ -11219,6 +11429,311 @@ Vtx bugs_bunny_Right_Wing_DL_mesh_layer_4_vtx_1[4] = {
 
 Gfx bugs_bunny_Right_Wing_DL_mesh_layer_4_tri_1[] = {
 	gsSPVertex(bugs_bunny_Right_Wing_DL_mesh_layer_4_vtx_1 + 0, 4, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx bugs_bunny_Head_Open_Mouth_Switch_Option_Left_Wing_DL_mesh_layer_4_vtx_0[4] = {
+	{{{-14, 205, 1}, 0, {0, 0}, {0x00, 0x00, 0x7F, 0xFF}}},
+	{{{-13, -7, 1}, 0, {0, 2012}, {0x00, 0x00, 0x7F, 0xFF}}},
+	{{{92, -7, 1}, 0, {990, 2012}, {0x00, 0x00, 0x7F, 0xFF}}},
+	{{{91, 205, 1}, 0, {990, 0}, {0x00, 0x00, 0x7F, 0xFF}}},
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Left_Wing_DL_mesh_layer_4_tri_0[] = {
+	gsSPVertex(bugs_bunny_Head_Open_Mouth_Switch_Option_Left_Wing_DL_mesh_layer_4_vtx_0 + 0, 4, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx bugs_bunny_Head_Open_Mouth_Switch_Option_Left_Wing_DL_mesh_layer_4_vtx_1[4] = {
+	{{{92, -7, 1}, 0, {0, 2012}, {0x00, 0x00, 0x7F, 0xFF}}},
+	{{{197, 205, 1}, 0, {990, 0}, {0x00, 0x00, 0x7F, 0xFF}}},
+	{{{91, 205, 1}, 0, {0, 0}, {0x00, 0x00, 0x7F, 0xFF}}},
+	{{{198, -7, 1}, 0, {990, 2012}, {0x00, 0x00, 0x7F, 0xFF}}},
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Left_Wing_DL_mesh_layer_4_tri_1[] = {
+	gsSPVertex(bugs_bunny_Head_Open_Mouth_Switch_Option_Left_Wing_DL_mesh_layer_4_vtx_1 + 0, 4, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_vtx_0[14] = {
+	{{{52, 165, 69}, 0, {-16, 1008}, {0xFB, 0xEE, 0x7E, 0xFF}}},
+	{{{70, 166, 70}, 0, {-16, 1008}, {0xFB, 0xEF, 0x7E, 0xFF}}},
+	{{{61, 213, 72}, 0, {-16, 1008}, {0xFB, 0xF9, 0x7F, 0xFF}}},
+	{{{72, 75, 50}, 0, {-16, 1008}, {0xFD, 0xD7, 0x78, 0xFF}}},
+	{{{25, 72, 48}, 0, {-16, 1008}, {0xFB, 0xD1, 0x76, 0xFF}}},
+	{{{35, -15, 1}, 0, {-16, 1008}, {0xE6, 0xC3, 0x6C, 0xFF}}},
+	{{{10, -4, -1}, 0, {-16, 1008}, {0xDC, 0xC3, 0x69, 0xFF}}},
+	{{{-89, 175, 87}, 0, {-16, 1008}, {0x00, 0xE6, 0x7C, 0xFF}}},
+	{{{-102, 222, 97}, 0, {-16, 1008}, {0x00, 0xE7, 0x7C, 0xFF}}},
+	{{{-112, 173, 87}, 0, {-16, 1008}, {0x00, 0xE6, 0x7C, 0xFF}}},
+	{{{-35, 81, 67}, 0, {-16, 1008}, {0xFF, 0xC1, 0x6E, 0xFF}}},
+	{{{-93, 83, 67}, 0, {-16, 1008}, {0x00, 0xD0, 0x76, 0xFF}}},
+	{{{-9, -3, -2}, 0, {-16, 1008}, {0x0E, 0xB9, 0x68, 0xFF}}},
+	{{{-34, -9, -2}, 0, {-16, 1008}, {0x14, 0xBD, 0x6A, 0xFF}}},
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_tri_0[] = {
+	gsSPVertex(bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_vtx_0 + 0, 14, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
+	gsSP2Triangles(4, 3, 0, 0, 4, 5, 3, 0),
+	gsSP2Triangles(6, 5, 4, 0, 7, 8, 9, 0),
+	gsSP2Triangles(9, 10, 7, 0, 9, 11, 10, 0),
+	gsSP2Triangles(11, 12, 10, 0, 11, 13, 12, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_vtx_1[46] = {
+	{{{61, 213, 72}, 0, {-16, 1008}, {0xFC, 0xF9, 0x7F, 0xFF}}},
+	{{{70, 166, 70}, 0, {-16, 1008}, {0xFE, 0xEF, 0x7E, 0xFF}}},
+	{{{78, 167, 70}, 0, {-16, 1008}, {0x6E, 0x03, 0x40, 0xFF}}},
+	{{{81, 74, 50}, 0, {-16, 1008}, {0x6E, 0xDB, 0x35, 0xFF}}},
+	{{{72, 75, 50}, 0, {-16, 1008}, {0x01, 0xD3, 0x77, 0xFF}}},
+	{{{40, -24, -4}, 0, {-16, 1008}, {0x62, 0xB6, 0x21, 0xFF}}},
+	{{{35, -15, 1}, 0, {-16, 1008}, {0xEF, 0xBD, 0x6B, 0xFF}}},
+	{{{1, -8, -6}, 0, {-16, 1008}, {0x85, 0x00, 0x21, 0xFF}}},
+	{{{10, -4, -1}, 0, {-16, 1008}, {0xE1, 0xBD, 0x67, 0xFF}}},
+	{{{17, 75, 48}, 0, {-16, 1008}, {0x91, 0x03, 0x3D, 0xFF}}},
+	{{{25, 72, 48}, 0, {-16, 1008}, {0xEE, 0xD3, 0x75, 0xFF}}},
+	{{{43, 167, 69}, 0, {-16, 1008}, {0x90, 0x15, 0x37, 0xFF}}},
+	{{{52, 165, 69}, 0, {-16, 1008}, {0xFA, 0xF0, 0x7E, 0xFF}}},
+	{{{61, 259, 74}, 0, {-16, 1008}, {0x01, 0x7E, 0x10, 0xFF}}},
+	{{{64, 170, 49}, 0, {-16, 1008}, {0x12, 0x2B, 0x8A, 0xFF}}},
+	{{{48, 76, -1}, 0, {-16, 1008}, {0x0B, 0x30, 0x8B, 0xFF}}},
+	{{{16, -20, -30}, 0, {-16, 1008}, {0x06, 0x23, 0x86, 0xFF}}},
+	{{{38, -31, -6}, 0, {-16, 1008}, {0x69, 0xC6, 0x29, 0xFF}}},
+	{{{0, -13, -8}, 0, {-16, 1008}, {0x8C, 0x1C, 0x2B, 0xFF}}},
+	{{{14, -27, -31}, 0, {-16, 1008}, {0x08, 0x1B, 0x84, 0xFF}}},
+	{{{36, -35, -7}, 0, {-16, 1008}, {0x40, 0x98, 0x24, 0xFF}}},
+	{{{-2, -17, -9}, 0, {-16, 1008}, {0x87, 0xF3, 0x25, 0xFF}}},
+	{{{11, -32, -32}, 0, {-16, 1008}, {0xD8, 0xB9, 0x9E, 0xFF}}},
+	{{{-89, 175, 87}, 0, {-16, 1008}, {0xFF, 0xE5, 0x7C, 0xFF}}},
+	{{{-35, 81, 67}, 0, {-16, 1008}, {0x01, 0xC9, 0x73, 0xFF}}},
+	{{{-27, 84, 68}, 0, {-16, 1008}, {0x68, 0x0E, 0x48, 0xFF}}},
+	{{{1, -8, -6}, 0, {-16, 1008}, {0x78, 0x11, 0x26, 0xFF}}},
+	{{{-9, -3, -2}, 0, {-16, 1008}, {0x0A, 0xB9, 0x69, 0xFF}}},
+	{{{-38, -18, -6}, 0, {-16, 1008}, {0x95, 0xC1, 0x1C, 0xFF}}},
+	{{{-34, -9, -2}, 0, {-16, 1008}, {0x0E, 0xBE, 0x6C, 0xFF}}},
+	{{{-101, 80, 66}, 0, {-16, 1008}, {0x97, 0xC7, 0x2B, 0xFF}}},
+	{{{-93, 83, 67}, 0, {-16, 1008}, {0x05, 0xCE, 0x75, 0xFF}}},
+	{{{-121, 173, 87}, 0, {-16, 1008}, {0x86, 0xFA, 0x23, 0xFF}}},
+	{{{-112, 173, 87}, 0, {-16, 1008}, {0xFE, 0xE5, 0x7C, 0xFF}}},
+	{{{-103, 259, 105}, 0, {-16, 1008}, {0xF9, 0x7A, 0x21, 0xFF}}},
+	{{{-102, 222, 97}, 0, {-16, 1008}, {0x00, 0xE7, 0x7C, 0xFF}}},
+	{{{-81, 178, 88}, 0, {-16, 1008}, {0x6B, 0x1D, 0x3F, 0xFF}}},
+	{{{-96, 171, 68}, 0, {-16, 1008}, {0xFE, 0x30, 0x8A, 0xFF}}},
+	{{{-61, 87, 22}, 0, {-16, 1008}, {0xF9, 0x3A, 0x8F, 0xFF}}},
+	{{{-18, -19, -31}, 0, {-16, 1008}, {0xF7, 0x15, 0x83, 0xFF}}},
+	{{{4, -16, -9}, 0, {-16, 1008}, {0x7C, 0x1B, 0x0B, 0xFF}}},
+	{{{-35, -25, -6}, 0, {-16, 1008}, {0x87, 0xEB, 0x22, 0xFF}}},
+	{{{-15, -34, -29}, 0, {-16, 1008}, {0x05, 0xD0, 0x8B, 0xFF}}},
+	{{{4, -19, -7}, 0, {-16, 1008}, {0x68, 0xFE, 0x48, 0xFF}}},
+	{{{-36, -29, -2}, 0, {-16, 1008}, {0xAC, 0xDC, 0x58, 0xFF}}},
+	{{{-15, -42, -22}, 0, {-16, 1008}, {0x0C, 0x84, 0xE6, 0xFF}}},
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_tri_1[] = {
+	gsSPVertex(bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_vtx_1 + 0, 46, 0),
+	gsSP2Triangles(0, 1, 2, 0, 1, 3, 2, 0),
+	gsSP2Triangles(1, 4, 3, 0, 4, 5, 3, 0),
+	gsSP2Triangles(4, 6, 5, 0, 6, 7, 5, 0),
+	gsSP2Triangles(6, 8, 7, 0, 8, 9, 7, 0),
+	gsSP2Triangles(8, 10, 9, 0, 10, 11, 9, 0),
+	gsSP2Triangles(10, 12, 11, 0, 12, 13, 11, 0),
+	gsSP2Triangles(12, 0, 13, 0, 0, 2, 13, 0),
+	gsSP2Triangles(13, 2, 14, 0, 2, 3, 14, 0),
+	gsSP2Triangles(14, 3, 15, 0, 3, 5, 15, 0),
+	gsSP2Triangles(15, 5, 16, 0, 16, 5, 17, 0),
+	gsSP2Triangles(5, 18, 17, 0, 5, 7, 18, 0),
+	gsSP2Triangles(7, 19, 18, 0, 7, 16, 19, 0),
+	gsSP2Triangles(7, 15, 16, 0, 9, 15, 7, 0),
+	gsSP2Triangles(9, 14, 15, 0, 11, 14, 9, 0),
+	gsSP2Triangles(13, 14, 11, 0, 16, 17, 19, 0),
+	gsSP2Triangles(19, 17, 20, 0, 17, 21, 20, 0),
+	gsSP2Triangles(17, 18, 21, 0, 18, 22, 21, 0),
+	gsSP2Triangles(18, 19, 22, 0, 19, 20, 22, 0),
+	gsSP2Triangles(20, 21, 22, 0, 23, 24, 25, 0),
+	gsSP2Triangles(24, 26, 25, 0, 24, 27, 26, 0),
+	gsSP2Triangles(27, 28, 26, 0, 27, 29, 28, 0),
+	gsSP2Triangles(29, 30, 28, 0, 29, 31, 30, 0),
+	gsSP2Triangles(31, 32, 30, 0, 31, 33, 32, 0),
+	gsSP2Triangles(33, 34, 32, 0, 33, 35, 34, 0),
+	gsSP2Triangles(35, 36, 34, 0, 35, 23, 36, 0),
+	gsSP2Triangles(23, 25, 36, 0, 25, 37, 36, 0),
+	gsSP2Triangles(38, 37, 25, 0, 26, 38, 25, 0),
+	gsSP2Triangles(39, 38, 26, 0, 39, 26, 40, 0),
+	gsSP2Triangles(26, 41, 40, 0, 26, 28, 41, 0),
+	gsSP2Triangles(28, 42, 41, 0, 28, 39, 42, 0),
+	gsSP2Triangles(39, 28, 38, 0, 38, 28, 30, 0),
+	gsSP2Triangles(38, 30, 37, 0, 37, 30, 32, 0),
+	gsSP2Triangles(37, 32, 34, 0, 36, 37, 34, 0),
+	gsSP2Triangles(39, 40, 42, 0, 42, 40, 43, 0),
+	gsSP2Triangles(40, 44, 43, 0, 40, 41, 44, 0),
+	gsSP2Triangles(41, 45, 44, 0, 41, 42, 45, 0),
+	gsSP2Triangles(42, 43, 45, 0, 44, 45, 43, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_vtx_0[13] = {
+	{{{6, -43, -88}, 0, {-58, 543}, {0x96, 0xD8, 0xC6, 0xFF}}},
+	{{{-3, 68, 3}, 0, {538, 629}, {0x96, 0x46, 0x01, 0xFF}}},
+	{{{43, 100, -17}, 0, {408, 197}, {0xDD, 0x61, 0xB7, 0xFF}}},
+	{{{43, 101, 18}, 0, {633, 202}, {0xE5, 0x69, 0x43, 0xFF}}},
+	{{{-1, -39, 89}, 0, {1097, 611}, {0x95, 0xD1, 0x33, 0xFF}}},
+	{{{46, 14, 113}, 0, {1253, 174}, {0xFF, 0x2E, 0x77, 0xFF}}},
+	{{{86, 15, 69}, 0, {967, -198}, {0x4B, 0x19, 0x63, 0xFF}}},
+	{{{64, 97, 10}, 0, {586, 10}, {0x38, 0x61, 0x3C, 0xFF}}},
+	{{{52, 109, -2}, 0, {508, 112}, {0x09, 0x7F, 0xFA, 0xFF}}},
+	{{{65, 97, -2}, 0, {505, -3}, {0x56, 0x5D, 0xF9, 0xFF}}},
+	{{{62, 96, -14}, 0, {426, 22}, {0x30, 0x5C, 0xB7, 0xFF}}},
+	{{{78, 12, -69}, 0, {68, -125}, {0x4B, 0x1D, 0x9D, 0xFF}}},
+	{{{44, 8, -109}, 0, {-191, 191}, {0xFC, 0x2C, 0x89, 0xFF}}},
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_0[] = {
+	gsSPVertex(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_vtx_0 + 0, 13, 0),
+	gsSP2Triangles(0, 1, 2, 0, 2, 1, 3, 0),
+	gsSP2Triangles(3, 1, 4, 0, 5, 3, 4, 0),
+	gsSP2Triangles(3, 5, 6, 0, 7, 3, 6, 0),
+	gsSP2Triangles(7, 8, 3, 0, 7, 9, 8, 0),
+	gsSP2Triangles(8, 9, 10, 0, 2, 8, 10, 0),
+	gsSP2Triangles(2, 10, 11, 0, 12, 2, 11, 0),
+	gsSP2Triangles(2, 12, 0, 0, 8, 2, 3, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_vtx_1[14] = {
+	{{{6, -43, -88}, 0, {-16, 1008}, {0x96, 0xD8, 0xC6, 0xFF}}},
+	{{{-11, 24, -1}, 0, {-16, 1008}, {0x82, 0x0F, 0xF7, 0xFF}}},
+	{{{-3, 68, 3}, 0, {-16, 1008}, {0x96, 0x46, 0x01, 0xFF}}},
+	{{{29, -69, -88}, 0, {-16, 1008}, {0xF0, 0x88, 0xDB, 0xFF}}},
+	{{{44, 8, -109}, 0, {-16, 1008}, {0xFC, 0x2C, 0x89, 0xFF}}},
+	{{{70, -37, -83}, 0, {-16, 1008}, {0x6A, 0xCC, 0xD1, 0xFF}}},
+	{{{78, 12, -69}, 0, {-16, 1008}, {0x4B, 0x1D, 0x9D, 0xFF}}},
+	{{{60, -46, -58}, 0, {-16, 1008}, {0x29, 0x89, 0xF0, 0xFF}}},
+	{{{-1, -39, 89}, 0, {-16, 1008}, {0x95, 0xD1, 0x33, 0xFF}}},
+	{{{31, -65, 89}, 0, {-16, 1008}, {0xF8, 0x87, 0x25, 0xFF}}},
+	{{{53, -42, 60}, 0, {-16, 1008}, {0x21, 0x85, 0x05, 0xFF}}},
+	{{{73, -33, 89}, 0, {-16, 1008}, {0x66, 0xC5, 0x2F, 0xFF}}},
+	{{{86, 15, 69}, 0, {-16, 1008}, {0x4B, 0x19, 0x63, 0xFF}}},
+	{{{46, 14, 113}, 0, {-16, 1008}, {0xFF, 0x2E, 0x77, 0xFF}}},
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_1[] = {
+	gsSPVertex(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_vtx_1 + 0, 14, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
+	gsSP2Triangles(4, 3, 0, 0, 3, 4, 5, 0),
+	gsSP2Triangles(5, 4, 6, 0, 6, 7, 5, 0),
+	gsSP2Triangles(3, 5, 7, 0, 7, 1, 3, 0),
+	gsSP2Triangles(2, 1, 8, 0, 9, 8, 1, 0),
+	gsSP2Triangles(1, 10, 9, 0, 10, 11, 9, 0),
+	gsSP2Triangles(11, 10, 12, 0, 13, 11, 12, 0),
+	gsSP2Triangles(11, 13, 9, 0, 8, 9, 13, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_vtx_2[15] = {
+	{{{78, 12, -69}, 0, {-16, 1008}, {0x4B, 0x1D, 0x9D, 0xFF}}},
+	{{{159, -31, -18}, 0, {-16, 1008}, {0x51, 0xA8, 0xD5, 0xFF}}},
+	{{{60, -46, -58}, 0, {-16, 1008}, {0x29, 0x89, 0xF0, 0xFF}}},
+	{{{160, -6, -38}, 0, {-16, 1008}, {0x51, 0xDF, 0xA4, 0xFF}}},
+	{{{170, -6, 1}, 0, {-16, 1008}, {0x7C, 0xE8, 0x08, 0xFF}}},
+	{{{168, 38, -24}, 0, {-16, 1008}, {0x60, 0x3A, 0xC5, 0xFF}}},
+	{{{167, 44, 25}, 0, {-16, 1008}, {0x60, 0x3F, 0x36, 0xFF}}},
+	{{{154, -4, 40}, 0, {-16, 1008}, {0x48, 0xDA, 0x61, 0xFF}}},
+	{{{158, -30, 16}, 0, {-16, 1008}, {0x52, 0xAB, 0x2F, 0xFF}}},
+	{{{86, 15, 69}, 0, {-16, 1008}, {0x4B, 0x19, 0x63, 0xFF}}},
+	{{{53, -42, 60}, 0, {-16, 1008}, {0x21, 0x85, 0x05, 0xFF}}},
+	{{{47, -68, 1}, 0, {-16, 1008}, {0xE8, 0x83, 0x02, 0xFF}}},
+	{{{-14, -15, 24}, 0, {-16, 1008}, {0x9A, 0xF2, 0x4B, 0xFF}}},
+	{{{-11, 24, -1}, 0, {-16, 1008}, {0x82, 0x0F, 0xF7, 0xFF}}},
+	{{{-13, -16, -20}, 0, {-16, 1008}, {0x9A, 0xE9, 0xB8, 0xFF}}},
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_2[] = {
+	gsSPVertex(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_vtx_2 + 0, 15, 0),
+	gsSP2Triangles(0, 1, 2, 0, 3, 1, 0, 0),
+	gsSP2Triangles(3, 4, 1, 0, 4, 3, 5, 0),
+	gsSP2Triangles(4, 5, 6, 0, 4, 6, 7, 0),
+	gsSP2Triangles(7, 8, 4, 0, 9, 8, 7, 0),
+	gsSP2Triangles(10, 8, 9, 0, 10, 11, 8, 0),
+	gsSP2Triangles(10, 12, 11, 0, 13, 12, 10, 0),
+	gsSP2Triangles(14, 12, 13, 0, 13, 2, 14, 0),
+	gsSP2Triangles(11, 14, 2, 0, 11, 2, 1, 0),
+	gsSP2Triangles(1, 8, 11, 0, 1, 4, 8, 0),
+	gsSP1Triangle(12, 14, 11, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_vtx_3[9] = {
+	{{{154, -4, 40}, 0, {1912, -683}, {0x48, 0xDA, 0x61, 0xFF}}},
+	{{{167, 44, 25}, 0, {1322, -303}, {0x60, 0x3F, 0x36, 0xFF}}},
+	{{{86, 15, 69}, 0, {2170, 1135}, {0x4B, 0x19, 0x63, 0xFF}}},
+	{{{64, 97, 10}, 0, {1230, 1831}, {0x38, 0x61, 0x3C, 0xFF}}},
+	{{{65, 97, -2}, 0, {1024, 1796}, {0x3A, 0x71, 0xF8, 0xFF}}},
+	{{{168, 38, -24}, 0, {658, -303}, {0x60, 0x3A, 0xC5, 0xFF}}},
+	{{{62, 96, -14}, 0, {815, 1845}, {0x30, 0x5C, 0xB7, 0xFF}}},
+	{{{78, 12, -69}, 0, {-154, 1220}, {0x4B, 0x1D, 0x9D, 0xFF}}},
+	{{{160, -6, -38}, 0, {30, -683}, {0x51, 0xDF, 0xA4, 0xFF}}},
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_3[] = {
+	gsSPVertex(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_vtx_3 + 0, 9, 0),
+	gsSP2Triangles(0, 1, 2, 0, 2, 1, 3, 0),
+	gsSP2Triangles(3, 1, 4, 0, 1, 5, 4, 0),
+	gsSP2Triangles(5, 6, 4, 0, 6, 5, 7, 0),
+	gsSP1Triangle(5, 8, 7, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_4_vtx_0[12] = {
+	{{{25, 106, -84}, 0, {1950, 742}, {0xE1, 0x85, 0xFE, 0xFF}}},
+	{{{68, 95, -84}, 0, {1950, 28}, {0xE1, 0x85, 0xFE, 0xFF}}},
+	{{{64, 95, -2}, 0, {1008, 13}, {0xE1, 0x85, 0xFE, 0xFF}}},
+	{{{64, 95, -2}, 0, {1008, 13}, {0xD9, 0x87, 0x02, 0xFF}}},
+	{{{29, 106, -2}, 0, {1008, 1019}, {0xD9, 0x87, 0x02, 0xFF}}},
+	{{{25, 106, -84}, 0, {1950, 742}, {0xD9, 0x87, 0x02, 0xFF}}},
+	{{{29, 106, -2}, 0, {1008, 1019}, {0xD9, 0x87, 0xFE, 0xFF}}},
+	{{{64, 95, -2}, 0, {1008, 13}, {0xD9, 0x87, 0xFE, 0xFF}}},
+	{{{25, 106, 80}, 0, {66, 742}, {0xD9, 0x87, 0xFE, 0xFF}}},
+	{{{25, 106, 80}, 0, {66, 742}, {0xE1, 0x85, 0x02, 0xFF}}},
+	{{{64, 95, -2}, 0, {1008, 13}, {0xE1, 0x85, 0x02, 0xFF}}},
+	{{{68, 95, 80}, 0, {66, 28}, {0xE1, 0x85, 0x02, 0xFF}}},
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_4_tri_0[] = {
+	gsSPVertex(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_4_vtx_0 + 0, 12, 0),
+	gsSP2Triangles(0, 1, 2, 0, 3, 4, 5, 0),
+	gsSP2Triangles(6, 7, 8, 0, 9, 10, 11, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx bugs_bunny_Head_Open_Mouth_Switch_Option_Right_Wing_DL_mesh_layer_4_vtx_0[4] = {
+	{{{-14, 205, -1}, 0, {0, 0}, {0x00, 0x00, 0x7F, 0xFF}}},
+	{{{-13, -7, -1}, 0, {0, 2012}, {0x00, 0x00, 0x7F, 0xFF}}},
+	{{{92, -7, -1}, 0, {990, 2012}, {0x00, 0x00, 0x7F, 0xFF}}},
+	{{{91, 205, -1}, 0, {990, 0}, {0x00, 0x00, 0x7F, 0xFF}}},
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Right_Wing_DL_mesh_layer_4_tri_0[] = {
+	gsSPVertex(bugs_bunny_Head_Open_Mouth_Switch_Option_Right_Wing_DL_mesh_layer_4_vtx_0 + 0, 4, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx bugs_bunny_Head_Open_Mouth_Switch_Option_Right_Wing_DL_mesh_layer_4_vtx_1[4] = {
+	{{{92, -7, -1}, 0, {0, 2012}, {0x00, 0x00, 0x7F, 0xFF}}},
+	{{{197, 205, -1}, 0, {990, 0}, {0x00, 0x00, 0x7F, 0xFF}}},
+	{{{91, 205, -1}, 0, {0, 0}, {0x00, 0x00, 0x7F, 0xFF}}},
+	{{{198, -7, -1}, 0, {990, 2012}, {0x00, 0x00, 0x7F, 0xFF}}},
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Right_Wing_DL_mesh_layer_4_tri_1[] = {
+	gsSPVertex(bugs_bunny_Head_Open_Mouth_Switch_Option_Right_Wing_DL_mesh_layer_4_vtx_1 + 0, 4, 0),
 	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
 	gsSPEndDisplayList(),
 };
@@ -14836,6 +15351,26 @@ Gfx mat_revert_bugs_bunny_Wing_Tip[] = {
 	gsSPEndDisplayList(),
 };
 
+Gfx mat_bugs_bunny_mouth_open__SKIN_[] = {
+	gsSPCopyLightsPlayerPart(SKIN),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, SHADE, TEXEL0_ALPHA, SHADE, 0, 0, 0, ENVIRONMENT, TEXEL0, SHADE, TEXEL0_ALPHA, SHADE, 0, 0, 0, ENVIRONMENT),
+	gsDPSetAlphaDither(G_AD_NOISE),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 1, bugs_bunny_bugs_mouth_open_rgba16),
+	gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 511, 256),
+	gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 4, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(0, 0, 0, 124, 60),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_revert_bugs_bunny_mouth_open__SKIN_[] = {
+	gsDPPipeSync(),
+	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsSPEndDisplayList(),
+};
+
 Gfx mat_bugs_bunny_Gloves__GLOVES_[] = {
 	gsSPClearGeometryMode(G_CULL_BACK),
 	gsSPCopyLightsPlayerPart(GLOVES),
@@ -15429,6 +15964,257 @@ Gfx bugs_bunny_Right_Wing_DL_mesh_layer_4[] = {
 	gsSPDisplayList(mat_revert_bugs_bunny_Wing_Base),
 	gsSPDisplayList(mat_bugs_bunny_Wing_Tip),
 	gsSPDisplayList(bugs_bunny_Right_Wing_DL_mesh_layer_4_tri_1),
+	gsSPDisplayList(mat_revert_bugs_bunny_Wing_Tip),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Left_Wing_DL_mesh_layer_4[] = {
+	gsSPDisplayList(mat_bugs_bunny_Wing_Base),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Left_Wing_DL_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_Wing_Base),
+	gsSPDisplayList(mat_bugs_bunny_Wing_Tip),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Left_Wing_DL_mesh_layer_4_tri_1),
+	gsSPDisplayList(mat_revert_bugs_bunny_Wing_Tip),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1[] = {
+	gsSPDisplayList(mat_bugs_bunny_Ears__EMBLEM),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_Ears__EMBLEM),
+	gsSPDisplayList(mat_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_mat_override_Half_Closed_Eyes__SKIN__0[] = {
+	gsSPDisplayList(mat_bugs_bunny_Ears__EMBLEM),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_Ears__EMBLEM),
+	gsSPDisplayList(mat_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_mat_override_Closed_Eyes__SKIN__1[] = {
+	gsSPDisplayList(mat_bugs_bunny_Ears__EMBLEM),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_Ears__EMBLEM),
+	gsSPDisplayList(mat_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_mat_override_Left_Eyes__SKIN__2[] = {
+	gsSPDisplayList(mat_bugs_bunny_Ears__EMBLEM),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_Ears__EMBLEM),
+	gsSPDisplayList(mat_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_mat_override_Right_Eyes__SKIN__3[] = {
+	gsSPDisplayList(mat_bugs_bunny_Ears__EMBLEM),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_Ears__EMBLEM),
+	gsSPDisplayList(mat_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_mat_override_Up_Eyes__SKIN__4[] = {
+	gsSPDisplayList(mat_bugs_bunny_Ears__EMBLEM),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_Ears__EMBLEM),
+	gsSPDisplayList(mat_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_mat_override_Open_Eyes__HAIR__5[] = {
+	gsSPDisplayList(mat_bugs_bunny_Ears__EMBLEM),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_Ears__EMBLEM),
+	gsSPDisplayList(mat_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Ears_DL_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1[] = {
+	gsSPDisplayList(mat_bugs_bunny_mouth_open__SKIN_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_mouth_open__SKIN_),
+	gsSPDisplayList(mat_bugs_bunny_Skin__SKIN_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_bugs_bunny_Skin__SKIN_),
+	gsSPDisplayList(mat_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_2),
+	gsSPDisplayList(mat_revert_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(mat_bugs_bunny_Open_Eyes__HAIR_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_3),
+	gsSPDisplayList(mat_revert_bugs_bunny_Open_Eyes__HAIR_),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_mat_override_Half_Closed_Eyes__SKIN__0[] = {
+	gsSPDisplayList(mat_bugs_bunny_mouth_open__SKIN_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_mouth_open__SKIN_),
+	gsSPDisplayList(mat_bugs_bunny_Skin__SKIN_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_bugs_bunny_Skin__SKIN_),
+	gsSPDisplayList(mat_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_2),
+	gsSPDisplayList(mat_revert_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(mat_bugs_bunny_Half_Closed_Eyes__SKIN_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_3),
+	gsSPDisplayList(mat_revert_bugs_bunny_Half_Closed_Eyes__SKIN_),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_mat_override_Closed_Eyes__SKIN__1[] = {
+	gsSPDisplayList(mat_bugs_bunny_mouth_open__SKIN_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_mouth_open__SKIN_),
+	gsSPDisplayList(mat_bugs_bunny_Skin__SKIN_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_bugs_bunny_Skin__SKIN_),
+	gsSPDisplayList(mat_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_2),
+	gsSPDisplayList(mat_revert_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(mat_bugs_bunny_Closed_Eyes__SKIN_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_3),
+	gsSPDisplayList(mat_revert_bugs_bunny_Closed_Eyes__SKIN_),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_mat_override_Left_Eyes__SKIN__2[] = {
+	gsSPDisplayList(mat_bugs_bunny_mouth_open__SKIN_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_mouth_open__SKIN_),
+	gsSPDisplayList(mat_bugs_bunny_Skin__SKIN_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_bugs_bunny_Skin__SKIN_),
+	gsSPDisplayList(mat_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_2),
+	gsSPDisplayList(mat_revert_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(mat_bugs_bunny_Left_Eyes__SKIN_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_3),
+	gsSPDisplayList(mat_revert_bugs_bunny_Left_Eyes__SKIN_),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_mat_override_Right_Eyes__SKIN__3[] = {
+	gsSPDisplayList(mat_bugs_bunny_mouth_open__SKIN_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_mouth_open__SKIN_),
+	gsSPDisplayList(mat_bugs_bunny_Skin__SKIN_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_bugs_bunny_Skin__SKIN_),
+	gsSPDisplayList(mat_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_2),
+	gsSPDisplayList(mat_revert_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(mat_bugs_bunny_Right_Eyes__SKIN_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_3),
+	gsSPDisplayList(mat_revert_bugs_bunny_Right_Eyes__SKIN_),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_mat_override_Up_Eyes__SKIN__4[] = {
+	gsSPDisplayList(mat_bugs_bunny_mouth_open__SKIN_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_mouth_open__SKIN_),
+	gsSPDisplayList(mat_bugs_bunny_Skin__SKIN_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_bugs_bunny_Skin__SKIN_),
+	gsSPDisplayList(mat_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_2),
+	gsSPDisplayList(mat_revert_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(mat_bugs_bunny_Up_Eyes__SKIN_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_3),
+	gsSPDisplayList(mat_revert_bugs_bunny_Up_Eyes__SKIN_),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_mat_override_Open_Eyes__HAIR__5[] = {
+	gsSPDisplayList(mat_bugs_bunny_mouth_open__SKIN_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_mouth_open__SKIN_),
+	gsSPDisplayList(mat_bugs_bunny_Skin__SKIN_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_1),
+	gsSPDisplayList(mat_revert_bugs_bunny_Skin__SKIN_),
+	gsSPDisplayList(mat_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_2),
+	gsSPDisplayList(mat_revert_bugs_bunny_BugsBodyMain__HAIR_),
+	gsSPDisplayList(mat_bugs_bunny_Open_Eyes__HAIR_),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_1_tri_3),
+	gsSPDisplayList(mat_revert_bugs_bunny_Open_Eyes__HAIR_),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_4[] = {
+	gsSPDisplayList(mat_bugs_bunny_Whiskers),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_Whiskers),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_4_mat_override_Half_Closed_Eyes__SKIN__0[] = {
+	gsSPDisplayList(mat_bugs_bunny_Whiskers),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_Whiskers),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_4_mat_override_Closed_Eyes__SKIN__1[] = {
+	gsSPDisplayList(mat_bugs_bunny_Whiskers),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_Whiskers),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_4_mat_override_Left_Eyes__SKIN__2[] = {
+	gsSPDisplayList(mat_bugs_bunny_Whiskers),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_Whiskers),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_4_mat_override_Right_Eyes__SKIN__3[] = {
+	gsSPDisplayList(mat_bugs_bunny_Whiskers),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_Whiskers),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_4_mat_override_Up_Eyes__SKIN__4[] = {
+	gsSPDisplayList(mat_bugs_bunny_Whiskers),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_Whiskers),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_4_mat_override_Open_Eyes__HAIR__5[] = {
+	gsSPDisplayList(mat_bugs_bunny_Whiskers),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Head_DL_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_Whiskers),
+	gsSPEndDisplayList(),
+};
+
+Gfx bugs_bunny_Head_Open_Mouth_Switch_Option_Right_Wing_DL_mesh_layer_4[] = {
+	gsSPDisplayList(mat_bugs_bunny_Wing_Base),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Right_Wing_DL_mesh_layer_4_tri_0),
+	gsSPDisplayList(mat_revert_bugs_bunny_Wing_Base),
+	gsSPDisplayList(mat_bugs_bunny_Wing_Tip),
+	gsSPDisplayList(bugs_bunny_Head_Open_Mouth_Switch_Option_Right_Wing_DL_mesh_layer_4_tri_1),
 	gsSPDisplayList(mat_revert_bugs_bunny_Wing_Tip),
 	gsSPEndDisplayList(),
 };

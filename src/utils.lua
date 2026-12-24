@@ -344,6 +344,8 @@ function stopLTDialogues(idx, sync)
     curDialogues.curDialogue = nil
     curDialogues.playedDialogues = {}
     curDialogues.lowPriorityDialogueCooldown = 0
+    curDialogues.isMouthOpen = false
+    curDialogues.mouthTimer = 0
 
     if sync then
         network_send(true, { lt64Packet = PACKET_RESET_PLAYED_LTDS, playerIdx = nps[idx].globalIndex })
