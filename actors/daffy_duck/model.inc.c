@@ -18,6 +18,10 @@ Lights1 daffy_duck_Open_Eyes__SKIN__lights = gdSPDefLights1(
 	0x3, 0x3, 0x3,
 	0xD, 0xD, 0xD, 0x28, 0x28, 0x28);
 
+Lights1 daffy_duck_Mouth_lights = gdSPDefLights1(
+	0x0, 0x0, 0x0,
+	0x0, 0x0, 0x0, 0x28, 0x28, 0x28);
+
 Lights1 daffy_duck_Half_Closed_Eyes__SKIN__lights = gdSPDefLights1(
 	0x42, 0x42, 0x42,
 	0x8B, 0x8B, 0x8B, 0x28, 0x28, 0x28);
@@ -41,10 +45,6 @@ Lights1 daffy_duck_Up_Eyes__SKIN__lights = gdSPDefLights1(
 Lights1 daffy_duck_Dead_Eyes__SKIN__lights = gdSPDefLights1(
 	0x42, 0x42, 0x42,
 	0x8B, 0x8B, 0x8B, 0x28, 0x28, 0x28);
-
-Lights1 daffy_duck_Mouth_lights = gdSPDefLights1(
-	0x0, 0x0, 0x0,
-	0x0, 0x0, 0x0, 0x28, 0x28, 0x28);
 
 Lights1 daffy_duck_f3dlite_material_lights = gdSPDefLights1(
 	0x26, 0xC, 0x0,
@@ -6769,7 +6769,7 @@ Gfx daffy_duck_Torso_mesh_layer_1_tri_1[] = {
 	gsSPEndDisplayList(),
 };
 
-Vtx daffy_duck_Head_DL_mesh_layer_1_vtx_0[45] = {
+Vtx daffy_duck_Head_DL_mesh_layer_1_vtx_0[46] = {
 	{{{0, 38, -47}, 0, {-16, 1008}, {0x89, 0x2B, 0xF4, 0xFF}}},
 	{{{10, 77, -6}, 0, {-16, 1008}, {0x89, 0x2B, 0xF4, 0xFF}}},
 	{{{24, 116, -5}, 0, {-16, 1008}, {0x89, 0x2B, 0xF4, 0xFF}}},
@@ -6805,6 +6805,7 @@ Vtx daffy_duck_Head_DL_mesh_layer_1_vtx_0[45] = {
 	{{{20, -22, 85}, 0, {-16, 1008}, {0xE5, 0xDE, 0x77, 0xFF}}},
 	{{{18, -43, 51}, 0, {-16, 1008}, {0xD9, 0x87, 0xFB, 0xFF}}},
 	{{{-1, 8, 1}, 0, {-16, 1008}, {0x85, 0xDF, 0xFD, 0xFF}}},
+	{{{4, 43, -2}, 0, {-16, 1008}, {0x83, 0x15, 0xFF, 0xFF}}},
 	{{{10, 77, -6}, 0, {-16, 1008}, {0x83, 0x15, 0xFF, 0xFF}}},
 	{{{0, 38, -47}, 0, {-16, 1008}, {0xAC, 0xFA, 0xA1, 0xFF}}},
 	{{{20, -39, -49}, 0, {-16, 1008}, {0xD1, 0x8B, 0x0F, 0xFF}}},
@@ -6818,7 +6819,7 @@ Vtx daffy_duck_Head_DL_mesh_layer_1_vtx_0[45] = {
 };
 
 Gfx daffy_duck_Head_DL_mesh_layer_1_tri_0[] = {
-	gsSPVertex(daffy_duck_Head_DL_mesh_layer_1_vtx_0 + 0, 45, 0),
+	gsSPVertex(daffy_duck_Head_DL_mesh_layer_1_vtx_0 + 0, 46, 0),
 	gsSP2Triangles(0, 1, 2, 0, 3, 4, 5, 0),
 	gsSP2Triangles(6, 7, 8, 0, 8, 9, 6, 0),
 	gsSP2Triangles(10, 11, 12, 0, 11, 10, 13, 0),
@@ -6831,14 +6832,15 @@ Gfx daffy_duck_Head_DL_mesh_layer_1_tri_0[] = {
 	gsSP2Triangles(29, 28, 30, 0, 29, 30, 31, 0),
 	gsSP2Triangles(31, 32, 29, 0, 32, 31, 33, 0),
 	gsSP2Triangles(31, 34, 33, 0, 31, 35, 34, 0),
-	gsSP2Triangles(36, 34, 35, 0, 34, 36, 37, 0),
-	gsSP2Triangles(36, 38, 37, 0, 39, 38, 36, 0),
-	gsSP2Triangles(39, 36, 40, 0, 41, 39, 40, 0),
-	gsSP2Triangles(41, 25, 39, 0, 26, 25, 41, 0),
-	gsSP2Triangles(42, 39, 25, 0, 25, 29, 42, 0),
-	gsSP2Triangles(29, 32, 43, 0, 43, 32, 33, 0),
-	gsSP2Triangles(43, 33, 34, 0, 38, 39, 44, 0),
-	gsSP2Triangles(37, 38, 44, 0, 34, 37, 44, 0),
+	gsSP2Triangles(31, 36, 35, 0, 37, 35, 36, 0),
+	gsSP2Triangles(37, 34, 35, 0, 34, 37, 38, 0),
+	gsSP2Triangles(37, 39, 38, 0, 40, 39, 37, 0),
+	gsSP2Triangles(40, 37, 41, 0, 42, 40, 41, 0),
+	gsSP2Triangles(42, 25, 40, 0, 26, 25, 42, 0),
+	gsSP2Triangles(43, 40, 25, 0, 25, 29, 43, 0),
+	gsSP2Triangles(29, 32, 44, 0, 44, 32, 33, 0),
+	gsSP2Triangles(44, 33, 34, 0, 39, 40, 45, 0),
+	gsSP2Triangles(38, 39, 45, 0, 34, 38, 45, 0),
 	gsSPEndDisplayList(),
 };
 
@@ -6898,9 +6900,21 @@ Gfx daffy_duck_Head_DL_mesh_layer_1_tri_1[] = {
 	gsSPEndDisplayList(),
 };
 
+Vtx daffy_duck_Head_DL_mesh_layer_1_vtx_2[3] = {
+	{{{0, 38, -47}, 0, {-16, 1008}, {0xB9, 0xD3, 0xA1, 0xFF}}},
+	{{{0, 43, 52}, 0, {-16, 1008}, {0xB2, 0xE1, 0x60, 0xFF}}},
+	{{{4, 43, -2}, 0, {-16, 1008}, {0xBD, 0x6C, 0xFA, 0xFF}}},
+};
+
+Gfx daffy_duck_Head_DL_mesh_layer_1_tri_2[] = {
+	gsSPVertex(daffy_duck_Head_DL_mesh_layer_1_vtx_2 + 0, 3, 0),
+	gsSP1Triangle(0, 1, 2, 0),
+	gsSPEndDisplayList(),
+};
+
 Vtx daffy_duck_Mouth_DL_skinned_mesh_layer_1_vtx_0[3] = {
-	{{{0, 38, -47}, 0, {-16, 1008}, {0xC0, 0xC8, 0xA2, 0xFF}}},
-	{{{0, 43, 52}, 0, {-16, 1008}, {0xB8, 0xD7, 0x60, 0xFF}}},
+	{{{0, 38, -47}, 0, {-16, 1008}, {0xB9, 0xD3, 0xA1, 0xFF}}},
+	{{{0, 43, 52}, 0, {-16, 1008}, {0xB2, 0xE1, 0x60, 0xFF}}},
 	{{{-1, 8, 1}, 0, {-16, 1008}, {0x86, 0xDE, 0x01, 0xFF}}},
 };
 
@@ -6910,8 +6924,8 @@ Gfx daffy_duck_Mouth_DL_skinned_mesh_layer_1_tri_0[] = {
 };
 
 Vtx daffy_duck_Mouth_DL_skinned_mesh_layer_1_vtx_1[2] = {
-	{{{0, 38, -47}, 0, {-16, 1008}, {0xC0, 0xC8, 0xA2, 0xFF}}},
-	{{{0, 43, 52}, 0, {-16, 1008}, {0xB8, 0xD7, 0x60, 0xFF}}},
+	{{{0, 38, -47}, 0, {-16, 1008}, {0xB9, 0xD3, 0xA1, 0xFF}}},
+	{{{0, 43, 52}, 0, {-16, 1008}, {0xB2, 0xE1, 0x60, 0xFF}}},
 };
 
 Gfx daffy_duck_Mouth_DL_skinned_mesh_layer_1_tri_1[] = {
@@ -8979,13 +8993,10 @@ Gfx daffy_duck_Metal_Cap_Switch_Option_Torso_mesh_layer_1_tri_0[] = {
 	gsSPEndDisplayList(),
 };
 
-Vtx daffy_duck_Metal_Cap_Switch_Option_Head_DL_mesh_layer_1_vtx_0[81] = {
-	{{{0, 38, -47}, 0, {-260, 495}, {0x89, 0x2B, 0xF4, 0xFF}}},
-	{{{10, 77, -6}, 0, {-260, 495}, {0x89, 0x2B, 0xF4, 0xFF}}},
-	{{{24, 116, -5}, 0, {-260, 495}, {0x89, 0x2B, 0xF4, 0xFF}}},
-	{{{10, 77, -6}, 0, {-260, 495}, {0x88, 0x2B, 0x04, 0xFF}}},
-	{{{0, 43, 52}, 0, {-260, 495}, {0x88, 0x2B, 0x04, 0xFF}}},
-	{{{24, 116, -5}, 0, {-260, 495}, {0x88, 0x2B, 0x04, 0xFF}}},
+Vtx daffy_duck_Metal_Cap_Switch_Option_Head_DL_mesh_layer_1_vtx_0[80] = {
+	{{{14, 81, 40}, 0, {-260, 495}, {0x76, 0xD2, 0xF7, 0xFF}}},
+	{{{0, 43, 52}, 0, {-260, 495}, {0x76, 0xD2, 0xF7, 0xFF}}},
+	{{{24, 116, -5}, 0, {-260, 495}, {0x76, 0xD2, 0xF7, 0xFF}}},
 	{{{70, -17, 45}, 0, {1788, -25}, {0xFD, 0xC7, 0x72, 0xFF}}},
 	{{{137, -7, 25}, 0, {1788, -508}, {0x4D, 0xFB, 0x65, 0xFF}}},
 	{{{44, 44, 32}, 0, {1788, 495}, {0x2B, 0x40, 0x65, 0xFF}}},
@@ -8999,14 +9010,6 @@ Vtx daffy_duck_Metal_Cap_Switch_Option_Head_DL_mesh_layer_1_vtx_0[81] = {
 	{{{138, -5, -27}, 0, {-305, -504}, {0x50, 0xFC, 0x9D, 0xFF}}},
 	{{{137, -7, 25}, 0, {1819, -503}, {0x4D, 0xFB, 0x65, 0xFF}}},
 	{{{150, 22, -2}, 0, {781, -502}, {0x66, 0x4C, 0xFE, 0xFF}}},
-	{{{12, 76, -40}, 0, {-260, 495}, {0x79, 0xD9, 0x07, 0xFF}}},
-	{{{24, 116, -5}, 0, {-260, 495}, {0x77, 0xD5, 0x07, 0xFF}}},
-	{{{10, 77, -6}, 0, {-260, 495}, {0x78, 0xD7, 0x07, 0xFF}}},
-	{{{0, 38, -47}, 0, {-260, 495}, {0x79, 0xDB, 0x07, 0xFF}}},
-	{{{14, 81, 40}, 0, {-260, 495}, {0x77, 0xD4, 0xFA, 0xFF}}},
-	{{{10, 77, -6}, 0, {-260, 495}, {0x77, 0xD5, 0xFA, 0xFF}}},
-	{{{24, 116, -5}, 0, {-260, 495}, {0x78, 0xD5, 0xFA, 0xFF}}},
-	{{{0, 43, 52}, 0, {-260, 495}, {0x77, 0xD3, 0xFA, 0xFF}}},
 	{{{-2, 79, -71}, 0, {-260, 495}, {0x89, 0x1F, 0x1E, 0xFF}}},
 	{{{0, 38, -47}, 0, {-260, 495}, {0x88, 0x0F, 0x27, 0xFF}}},
 	{{{24, 116, -5}, 0, {-260, 495}, {0x94, 0x42, 0xFE, 0xFF}}},
@@ -9017,6 +9020,11 @@ Vtx daffy_duck_Metal_Cap_Switch_Option_Head_DL_mesh_layer_1_vtx_0[81] = {
 	{{{21, 136, 76}, 0, {-260, 495}, {0x95, 0x42, 0xEC, 0xFF}}},
 	{{{-2, 87, 69}, 0, {-260, 495}, {0x89, 0x1F, 0xE2, 0xFF}}},
 	{{{0, 43, 52}, 0, {-260, 495}, {0x87, 0x09, 0xD9, 0xFF}}},
+	{{{24, 116, -5}, 0, {-260, 495}, {0x85, 0x21, 0xFE, 0xFF}}},
+	{{{0, 38, -47}, 0, {-260, 495}, {0x85, 0x21, 0xFE, 0xFF}}},
+	{{{0, 38, -47}, 0, {-260, 495}, {0x85, 0x21, 0xFE, 0xFF}}},
+	{{{4, 43, -2}, 0, {-260, 495}, {0x85, 0x21, 0xFE, 0xFF}}},
+	{{{0, 43, 52}, 0, {-260, 495}, {0x85, 0x21, 0xFE, 0xFF}}},
 	{{{159, -15, 0}, 0, {-260, 495}, {0x78, 0xD7, 0x00, 0xFF}}},
 	{{{186, 0, 23}, 0, {-260, 495}, {0x6D, 0x14, 0x3D, 0xFF}}},
 	{{{143, -9, 12}, 0, {-260, 495}, {0x4B, 0xF4, 0x66, 0xFF}}},
@@ -9036,6 +9044,9 @@ Vtx daffy_duck_Metal_Cap_Switch_Option_Head_DL_mesh_layer_1_vtx_0[81] = {
 	{{{64, -39, 1}, 0, {-260, 495}, {0xD4, 0x89, 0x08, 0xFF}}},
 	{{{-1, 8, 1}, 0, {-260, 495}, {0xB6, 0x99, 0x07, 0xFF}}},
 	{{{70, -22, -50}, 0, {-260, 495}, {0x02, 0xBB, 0x95, 0xFF}}},
+	{{{0, 38, -47}, 0, {-72, 495}, {0xB9, 0xD3, 0xA1, 0xFF}}},
+	{{{0, 43, 52}, 0, {-260, -510}, {0xB2, 0xE1, 0x60, 0xFF}}},
+	{{{4, 43, -2}, 0, {-260, 45}, {0xBD, 0x6C, 0xFA, 0xFF}}},
 	{{{86, 176, -6}, 0, {-260, 495}, {0x75, 0xCF, 0x09, 0xFF}}},
 	{{{51, 94, -7}, 0, {-260, 495}, {0x7F, 0xFE, 0xFE, 0xFF}}},
 	{{{56, 165, -65}, 0, {-260, 495}, {0x62, 0xC8, 0xC5, 0xFF}}},
@@ -9043,92 +9054,97 @@ Vtx daffy_duck_Metal_Cap_Switch_Option_Head_DL_mesh_layer_1_vtx_0[81] = {
 	{{{21, 136, 76}, 0, {-260, 495}, {0x63, 0xE1, 0x49, 0xFF}}},
 	{{{44, 44, 32}, 0, {-260, 495}, {0x50, 0x18, 0x5F, 0xFF}}},
 	{{{-2, 87, 69}, 0, {-260, 495}, {0x32, 0xD8, 0x6E, 0xFF}}},
-	{{{0, 43, 52}, 0, {-260, 495}, {0xCC, 0x05, 0x74, 0xFF}}},
-	{{{0, 43, 52}, 0, {-260, 495}, {0xCC, 0x05, 0x74, 0xFF}}},
+	{{{0, 43, 52}, 0, {-260, 495}, {0xF9, 0xFE, 0x7F, 0xFF}}},
+	{{{20, -22, 85}, 0, {-260, 495}, {0xE5, 0xDE, 0x77, 0xFF}}},
+	{{{18, -43, 51}, 0, {-260, 495}, {0xD9, 0x87, 0xFB, 0xFF}}},
+	{{{-1, 8, 1}, 0, {-260, 495}, {0x97, 0xBD, 0xE5, 0xFF}}},
+	{{{70, -17, 45}, 0, {-260, 495}, {0x6B, 0xD2, 0x33, 0xFF}}},
+	{{{18, -43, 51}, 0, {-260, 495}, {0xD9, 0x87, 0xFB, 0xFF}}},
+	{{{-1, 8, 1}, 0, {-260, 495}, {0x97, 0xBD, 0xE5, 0xFF}}},
 	{{{20, -22, 85}, 0, {-260, 495}, {0xE5, 0xDE, 0x77, 0xFF}}},
 	{{{44, 44, 32}, 0, {-260, 495}, {0x50, 0x18, 0x5F, 0xFF}}},
-	{{{18, -43, 51}, 0, {-260, 495}, {0xD9, 0x87, 0xFB, 0xFF}}},
-	{{{-1, 8, 1}, 0, {-260, 495}, {0x85, 0xDF, 0xFD, 0xFF}}},
-	{{{10, 77, -6}, 0, {-260, 495}, {0x83, 0x15, 0xFF, 0xFF}}},
-	{{{0, 38, -47}, 0, {-260, 495}, {0xAC, 0xFA, 0xA1, 0xFF}}},
-	{{{20, -39, -49}, 0, {-260, 495}, {0xD1, 0x8B, 0x0F, 0xFF}}},
-	{{{21, -25, -79}, 0, {-260, 495}, {0xDD, 0xD1, 0x8F, 0xFF}}},
-	{{{44, 45, -43}, 0, {-260, 495}, {0x43, 0x0C, 0x95, 0xFF}}},
-	{{{-2, 79, -71}, 0, {-260, 495}, {0x25, 0xD5, 0x8E, 0xFF}}},
-	{{{21, 132, -79}, 0, {-260, 495}, {0x59, 0xD7, 0xAF, 0xFF}}},
 	{{{51, 94, -7}, 0, {-260, 495}, {0x7F, 0xFE, 0xFE, 0xFF}}},
-	{{{56, 165, -65}, 0, {-260, 495}, {0x62, 0xC8, 0xC5, 0xFF}}},
 	{{{66, 66, 1}, 0, {-260, 495}, {0x6B, 0x3F, 0x1B, 0xFF}}},
-	{{{70, -17, 45}, 0, {-260, 495}, {0x6B, 0xD2, 0x33, 0xFF}}},
+	{{{44, 45, -43}, 0, {-260, 495}, {0x43, 0x0C, 0x95, 0xFF}}},
+	{{{21, 132, -79}, 0, {-260, 495}, {0x59, 0xD7, 0xAF, 0xFF}}},
+	{{{-2, 79, -71}, 0, {-260, 495}, {0x25, 0xD5, 0x8E, 0xFF}}},
+	{{{0, 38, -47}, 0, {-260, 495}, {0xD1, 0xF0, 0x8B, 0xFF}}},
+	{{{21, -25, -79}, 0, {-260, 495}, {0xDD, 0xD1, 0x8F, 0xFF}}},
 	{{{70, -22, -50}, 0, {-260, 495}, {0x59, 0xC0, 0xC0, 0xFF}}},
+	{{{20, -39, -49}, 0, {-260, 495}, {0xD1, 0x8B, 0x0F, 0xFF}}},
+	{{{-1, 8, 1}, 0, {-260, 495}, {0x97, 0xBC, 0x14, 0xFF}}},
+	{{{56, 165, -65}, 0, {-260, 495}, {0x62, 0xC8, 0xC5, 0xFF}}},
 };
 
 Gfx daffy_duck_Metal_Cap_Switch_Option_Head_DL_mesh_layer_1_tri_0[] = {
 	gsSPVertex(daffy_duck_Metal_Cap_Switch_Option_Head_DL_mesh_layer_1_vtx_0 + 0, 64, 0),
 	gsSP2Triangles(0, 1, 2, 0, 3, 4, 5, 0),
-	gsSP2Triangles(6, 7, 8, 0, 9, 8, 10, 0),
-	gsSP2Triangles(11, 12, 13, 0, 9, 14, 11, 0),
-	gsSP2Triangles(15, 16, 9, 0, 9, 17, 18, 0),
-	gsSP2Triangles(19, 20, 21, 0, 21, 22, 19, 0),
-	gsSP2Triangles(23, 24, 25, 0, 24, 23, 26, 0),
-	gsSP2Triangles(27, 28, 29, 0, 29, 30, 27, 0),
-	gsSP2Triangles(29, 31, 30, 0, 29, 32, 31, 0),
-	gsSP2Triangles(33, 32, 29, 0, 34, 33, 29, 0),
-	gsSP2Triangles(34, 29, 35, 0, 36, 35, 29, 0),
-	gsSP2Triangles(37, 38, 39, 0, 40, 38, 37, 0),
-	gsSP2Triangles(37, 41, 40, 0, 42, 41, 37, 0),
-	gsSP2Triangles(37, 43, 42, 0, 44, 43, 37, 0),
-	gsSP2Triangles(37, 45, 44, 0, 46, 45, 37, 0),
-	gsSP2Triangles(44, 45, 46, 0, 47, 44, 46, 0),
-	gsSP2Triangles(48, 47, 46, 0, 48, 46, 40, 0),
-	gsSP2Triangles(46, 38, 40, 0, 40, 49, 48, 0),
-	gsSP2Triangles(40, 50, 49, 0, 40, 41, 50, 0),
-	gsSP2Triangles(50, 51, 49, 0, 50, 44, 51, 0),
-	gsSP2Triangles(50, 43, 44, 0, 47, 51, 44, 0),
-	gsSP2Triangles(47, 52, 51, 0, 52, 53, 51, 0),
-	gsSP2Triangles(52, 54, 53, 0, 55, 53, 54, 0),
-	gsSP2Triangles(51, 53, 55, 0, 51, 55, 49, 0),
-	gsSP2Triangles(56, 57, 58, 0, 57, 56, 59, 0),
-	gsSP2Triangles(57, 59, 60, 0, 60, 61, 57, 0),
-	gsSP2Triangles(61, 60, 62, 0, 61, 62, 63, 0),
-	gsSPVertex(daffy_duck_Metal_Cap_Switch_Option_Head_DL_mesh_layer_1_vtx_0 + 64, 17, 0),
-	gsSP2Triangles(0, 1, 2, 0, 1, 0, 3, 0),
-	gsSP2Triangles(0, 4, 3, 0, 0, 5, 4, 0),
-	gsSP2Triangles(6, 4, 5, 0, 4, 6, 7, 0),
-	gsSP2Triangles(6, 8, 7, 0, 9, 8, 6, 0),
-	gsSP2Triangles(9, 6, 10, 0, 11, 9, 10, 0),
-	gsSP2Triangles(11, 12, 9, 0, 13, 12, 11, 0),
-	gsSP2Triangles(14, 9, 12, 0, 12, 2, 14, 0),
-	gsSP2Triangles(2, 1, 15, 0, 15, 1, 3, 0),
-	gsSP2Triangles(15, 3, 4, 0, 8, 9, 16, 0),
-	gsSP2Triangles(7, 8, 16, 0, 4, 7, 16, 0),
+	gsSP2Triangles(6, 5, 7, 0, 8, 9, 10, 0),
+	gsSP2Triangles(6, 11, 8, 0, 12, 13, 6, 0),
+	gsSP2Triangles(6, 14, 15, 0, 16, 17, 18, 0),
+	gsSP2Triangles(18, 19, 16, 0, 18, 20, 19, 0),
+	gsSP2Triangles(18, 21, 20, 0, 22, 21, 18, 0),
+	gsSP2Triangles(23, 22, 18, 0, 23, 18, 24, 0),
+	gsSP2Triangles(25, 24, 18, 0, 26, 27, 27, 0),
+	gsSP2Triangles(26, 27, 29, 0, 26, 29, 30, 0),
+	gsSP2Triangles(29, 30, 30, 0, 31, 32, 33, 0),
+	gsSP2Triangles(34, 32, 31, 0, 31, 35, 34, 0),
+	gsSP2Triangles(36, 35, 31, 0, 31, 37, 36, 0),
+	gsSP2Triangles(38, 37, 31, 0, 31, 39, 38, 0),
+	gsSP2Triangles(40, 39, 31, 0, 38, 39, 40, 0),
+	gsSP2Triangles(41, 38, 40, 0, 42, 41, 40, 0),
+	gsSP2Triangles(42, 40, 34, 0, 40, 32, 34, 0),
+	gsSP2Triangles(34, 43, 42, 0, 34, 44, 43, 0),
+	gsSP2Triangles(34, 35, 44, 0, 44, 45, 43, 0),
+	gsSP2Triangles(44, 38, 45, 0, 44, 37, 38, 0),
+	gsSP2Triangles(41, 45, 38, 0, 41, 46, 45, 0),
+	gsSP2Triangles(46, 47, 45, 0, 46, 48, 47, 0),
+	gsSP2Triangles(49, 47, 48, 0, 45, 47, 49, 0),
+	gsSP2Triangles(45, 49, 43, 0, 50, 51, 52, 0),
+	gsSP2Triangles(53, 54, 55, 0, 54, 53, 56, 0),
+	gsSP2Triangles(54, 56, 57, 0, 57, 58, 54, 0),
+	gsSP2Triangles(58, 57, 59, 0, 58, 59, 60, 0),
+	gsSP2Triangles(60, 61, 58, 0, 61, 60, 62, 0),
+	gsSP1Triangle(60, 63, 62, 0),
+	gsSPVertex(daffy_duck_Metal_Cap_Switch_Option_Head_DL_mesh_layer_1_vtx_0 + 64, 16, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
+	gsSP2Triangles(4, 3, 0, 0, 5, 4, 6, 0),
+	gsSP2Triangles(6, 7, 5, 0, 8, 5, 7, 0),
+	gsSP2Triangles(8, 7, 9, 0, 7, 10, 9, 0),
+	gsSP2Triangles(7, 11, 10, 0, 11, 7, 12, 0),
+	gsSP2Triangles(13, 11, 12, 0, 14, 13, 12, 0),
+	gsSP2Triangles(14, 10, 13, 0, 10, 11, 13, 0),
+	gsSP1Triangle(15, 5, 8, 0),
 	gsSPEndDisplayList(),
 };
 
-Vtx daffy_duck_Metal_Cap_Switch_Option_Mouth_DL_skinned_mesh_layer_1_vtx_0[3] = {
-	{{{0, 38, -47}, 0, {-16, 1008}, {0xC0, 0xC8, 0xA2, 0xFF}}},
-	{{{0, 43, 52}, 0, {-16, 1008}, {0xB8, 0xD7, 0x60, 0xFF}}},
+Vtx daffy_duck_Metal_Cap_Switch_Option_Mouth_DL_skinned_mesh_layer_1_vtx_0[5] = {
+	{{{0, 38, -47}, 0, {-16, 1008}, {0xB9, 0xD3, 0xA1, 0xFF}}},
+	{{{0, 43, 52}, 0, {-16, 1008}, {0xB2, 0xE1, 0x60, 0xFF}}},
 	{{{-1, 8, 1}, 0, {-16, 1008}, {0x86, 0xDE, 0x01, 0xFF}}},
+	{{{0, 43, 52}, 0, {-16, 2}, {0xB2, 0xE1, 0x60, 0xFF}}},
+	{{{0, 38, -47}, 0, {173, 1008}, {0xB9, 0xD3, 0xA1, 0xFF}}},
 };
 
 Gfx daffy_duck_Metal_Cap_Switch_Option_Mouth_DL_skinned_mesh_layer_1_tri_0[] = {
-	gsSPVertex(daffy_duck_Metal_Cap_Switch_Option_Mouth_DL_skinned_mesh_layer_1_vtx_0 + 0, 3, 0),
+	gsSPVertex(daffy_duck_Metal_Cap_Switch_Option_Mouth_DL_skinned_mesh_layer_1_vtx_0 + 0, 5, 0),
 	gsSPEndDisplayList(),
 };
 
-Vtx daffy_duck_Metal_Cap_Switch_Option_Mouth_DL_mesh_layer_1_vtx_0[4] = {
+Vtx daffy_duck_Metal_Cap_Switch_Option_Mouth_DL_mesh_layer_1_vtx_0[5] = {
+	{{{14, 70, -1}, 0, {646, -39}, {0x79, 0xDA, 0x00, 0xFF}}},
+	{{{13, 68, -41}, 0, {-260, 495}, {0x34, 0x23, 0x92, 0xFF}}},
+	{{{14, 70, -1}, 0, {-260, 495}, {0x79, 0xDA, 0x00, 0xFF}}},
 	{{{-19, 70, -7}, 0, {-260, 495}, {0x8A, 0x2F, 0xF7, 0xFF}}},
 	{{{15, 72, 39}, 0, {-260, 495}, {0x35, 0x31, 0x68, 0xFF}}},
-	{{{14, 70, -1}, 0, {-260, 495}, {0x79, 0xDA, 0x00, 0xFF}}},
-	{{{13, 68, -41}, 0, {-260, 495}, {0x34, 0x23, 0x92, 0xFF}}},
 };
 
 Gfx daffy_duck_Metal_Cap_Switch_Option_Mouth_DL_mesh_layer_1_tri_0[] = {
-	gsSPVertex(daffy_duck_Metal_Cap_Switch_Option_Mouth_DL_mesh_layer_1_vtx_0 + 0, 4, 3),
-	gsSP2Triangles(1, 3, 2, 0, 3, 1, 4, 0),
-	gsSP2Triangles(1, 5, 4, 0, 5, 1, 0, 0),
-	gsSP2Triangles(6, 5, 0, 0, 3, 6, 0, 0),
-	gsSP1Triangle(0, 2, 3, 0),
+	gsSPVertex(daffy_duck_Metal_Cap_Switch_Option_Mouth_DL_mesh_layer_1_vtx_0 + 0, 5, 5),
+	gsSP2Triangles(5, 3, 4, 0, 6, 7, 0, 0),
+	gsSP2Triangles(8, 6, 0, 0, 0, 2, 8, 0),
+	gsSP2Triangles(1, 8, 2, 0, 8, 1, 9, 0),
+	gsSP1Triangle(1, 7, 9, 0),
 	gsSPEndDisplayList(),
 };
 
@@ -10731,6 +10747,21 @@ Gfx mat_revert_daffy_duck_Open_Eyes__SKIN_[] = {
 	gsSPEndDisplayList(),
 };
 
+Gfx mat_daffy_duck_Mouth[] = {
+	gsSPSetLights1(daffy_duck_Mouth_lights),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT, 0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT),
+	gsDPSetAlphaDither(G_AD_NOISE),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsSPEndDisplayList(),
+};
+
+Gfx mat_revert_daffy_duck_Mouth[] = {
+	gsDPPipeSync(),
+	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsSPEndDisplayList(),
+};
+
 Gfx mat_daffy_duck_Half_Closed_Eyes__SKIN_[] = {
 	gsSPCopyLightsPlayerPart(HAIR),
 	gsDPPipeSync(),
@@ -10846,21 +10877,6 @@ Gfx mat_daffy_duck_Dead_Eyes__SKIN_[] = {
 };
 
 Gfx mat_revert_daffy_duck_Dead_Eyes__SKIN_[] = {
-	gsDPPipeSync(),
-	gsDPSetAlphaDither(G_AD_DISABLE),
-	gsSPEndDisplayList(),
-};
-
-Gfx mat_daffy_duck_Mouth[] = {
-	gsSPSetLights1(daffy_duck_Mouth_lights),
-	gsDPPipeSync(),
-	gsDPSetCombineLERP(0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT, 0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT),
-	gsDPSetAlphaDither(G_AD_NOISE),
-	gsSPTexture(65535, 65535, 0, 0, 1),
-	gsSPEndDisplayList(),
-};
-
-Gfx mat_revert_daffy_duck_Mouth[] = {
 	gsDPPipeSync(),
 	gsDPSetAlphaDither(G_AD_DISABLE),
 	gsSPEndDisplayList(),
@@ -11049,6 +11065,9 @@ Gfx daffy_duck_Head_DL_mesh_layer_1[] = {
 	gsSPDisplayList(mat_daffy_duck_Open_Eyes__SKIN_),
 	gsSPDisplayList(daffy_duck_Head_DL_mesh_layer_1_tri_1),
 	gsSPDisplayList(mat_revert_daffy_duck_Open_Eyes__SKIN_),
+	gsSPDisplayList(mat_daffy_duck_Mouth),
+	gsSPDisplayList(daffy_duck_Head_DL_mesh_layer_1_tri_2),
+	gsSPDisplayList(mat_revert_daffy_duck_Mouth),
 	gsSPEndDisplayList(),
 };
 
@@ -11059,6 +11078,9 @@ Gfx daffy_duck_Head_DL_mesh_layer_1_mat_override_Half_Closed_Eyes__SKIN__0[] = {
 	gsSPDisplayList(mat_daffy_duck_Half_Closed_Eyes__SKIN_),
 	gsSPDisplayList(daffy_duck_Head_DL_mesh_layer_1_tri_1),
 	gsSPDisplayList(mat_revert_daffy_duck_Half_Closed_Eyes__SKIN_),
+	gsSPDisplayList(mat_daffy_duck_Mouth),
+	gsSPDisplayList(daffy_duck_Head_DL_mesh_layer_1_tri_2),
+	gsSPDisplayList(mat_revert_daffy_duck_Mouth),
 	gsSPEndDisplayList(),
 };
 
@@ -11069,6 +11091,9 @@ Gfx daffy_duck_Head_DL_mesh_layer_1_mat_override_Closed_Eyes__SKIN__1[] = {
 	gsSPDisplayList(mat_daffy_duck_Closed_Eyes__SKIN_),
 	gsSPDisplayList(daffy_duck_Head_DL_mesh_layer_1_tri_1),
 	gsSPDisplayList(mat_revert_daffy_duck_Closed_Eyes__SKIN_),
+	gsSPDisplayList(mat_daffy_duck_Mouth),
+	gsSPDisplayList(daffy_duck_Head_DL_mesh_layer_1_tri_2),
+	gsSPDisplayList(mat_revert_daffy_duck_Mouth),
 	gsSPEndDisplayList(),
 };
 
@@ -11079,6 +11104,9 @@ Gfx daffy_duck_Head_DL_mesh_layer_1_mat_override_Left_Eyes__SKIN__2[] = {
 	gsSPDisplayList(mat_daffy_duck_Left_Eyes__SKIN_),
 	gsSPDisplayList(daffy_duck_Head_DL_mesh_layer_1_tri_1),
 	gsSPDisplayList(mat_revert_daffy_duck_Left_Eyes__SKIN_),
+	gsSPDisplayList(mat_daffy_duck_Mouth),
+	gsSPDisplayList(daffy_duck_Head_DL_mesh_layer_1_tri_2),
+	gsSPDisplayList(mat_revert_daffy_duck_Mouth),
 	gsSPEndDisplayList(),
 };
 
@@ -11089,6 +11117,9 @@ Gfx daffy_duck_Head_DL_mesh_layer_1_mat_override_Right_Eyes__SKIN__3[] = {
 	gsSPDisplayList(mat_daffy_duck_Right_Eyes__SKIN_),
 	gsSPDisplayList(daffy_duck_Head_DL_mesh_layer_1_tri_1),
 	gsSPDisplayList(mat_revert_daffy_duck_Right_Eyes__SKIN_),
+	gsSPDisplayList(mat_daffy_duck_Mouth),
+	gsSPDisplayList(daffy_duck_Head_DL_mesh_layer_1_tri_2),
+	gsSPDisplayList(mat_revert_daffy_duck_Mouth),
 	gsSPEndDisplayList(),
 };
 
@@ -11099,6 +11130,9 @@ Gfx daffy_duck_Head_DL_mesh_layer_1_mat_override_Up_Eyes__SKIN__4[] = {
 	gsSPDisplayList(mat_daffy_duck_Up_Eyes__SKIN_),
 	gsSPDisplayList(daffy_duck_Head_DL_mesh_layer_1_tri_1),
 	gsSPDisplayList(mat_revert_daffy_duck_Up_Eyes__SKIN_),
+	gsSPDisplayList(mat_daffy_duck_Mouth),
+	gsSPDisplayList(daffy_duck_Head_DL_mesh_layer_1_tri_2),
+	gsSPDisplayList(mat_revert_daffy_duck_Mouth),
 	gsSPEndDisplayList(),
 };
 
@@ -11109,6 +11143,9 @@ Gfx daffy_duck_Head_DL_mesh_layer_1_mat_override_Open_Eyes__SKIN__5[] = {
 	gsSPDisplayList(mat_daffy_duck_Open_Eyes__SKIN_),
 	gsSPDisplayList(daffy_duck_Head_DL_mesh_layer_1_tri_1),
 	gsSPDisplayList(mat_revert_daffy_duck_Open_Eyes__SKIN_),
+	gsSPDisplayList(mat_daffy_duck_Mouth),
+	gsSPDisplayList(daffy_duck_Head_DL_mesh_layer_1_tri_2),
+	gsSPDisplayList(mat_revert_daffy_duck_Mouth),
 	gsSPEndDisplayList(),
 };
 
@@ -11119,6 +11156,9 @@ Gfx daffy_duck_Head_DL_mesh_layer_1_mat_override_Dead_Eyes__SKIN__6[] = {
 	gsSPDisplayList(mat_daffy_duck_Dead_Eyes__SKIN_),
 	gsSPDisplayList(daffy_duck_Head_DL_mesh_layer_1_tri_1),
 	gsSPDisplayList(mat_revert_daffy_duck_Dead_Eyes__SKIN_),
+	gsSPDisplayList(mat_daffy_duck_Mouth),
+	gsSPDisplayList(daffy_duck_Head_DL_mesh_layer_1_tri_2),
+	gsSPDisplayList(mat_revert_daffy_duck_Mouth),
 	gsSPEndDisplayList(),
 };
 

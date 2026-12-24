@@ -197,6 +197,19 @@ function geo_switch_lt_common(node)
 end
 
 ---@param node FnGraphNode|GraphNode
+function geo_switch_lt64_special_cap(node)
+    local gn = cast_graph_node(node)
+    local flags = geo_get_mario_state().flags
+
+    if flags & MARIO_CAP_ON_HEAD ~= 0 and
+    flags & (MARIO_WING_CAP | MARIO_METAL_CAP | MARIO_VANISH_CAP) ~= 0 then
+        gn.selectedCase = 1
+    else
+        gn.selectedCase = 0
+    end
+end
+
+---@param node FnGraphNode|GraphNode
 function geo_switch_mouth(node)
     local gn = cast_graph_node(node)
     local m = geo_get_mario_state()
